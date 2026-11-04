@@ -45,6 +45,8 @@ public class TaskManager : NetworkBehaviour
             NetworkVariableWritePermission.Server
         );
 
+    [field: SerializeField] public bool AllTasksCompleted { get; private set; } = false;
+
     private static TaskManager instance;
     public static TaskManager Instance
     {
@@ -212,6 +214,7 @@ public class TaskManager : NetworkBehaviour
     {
         if(completedTaskCount.Value >= currentTaskCount.Value)
         {
+            AllTasksCompleted = true;
             GameStateManager.Instance.GameFinished(GameState.GameWon);
         }
     }

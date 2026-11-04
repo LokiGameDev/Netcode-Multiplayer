@@ -7,6 +7,7 @@ TagManager:
   - PlayerSkin
   - Monsters
   - Tasks
+  - Triggers
   layers:
   - Default
   - TransparentFX

@@ -36,6 +36,10 @@ public class MonsterManager : NetworkBehaviour
 
     private List<NetworkObject> spawnedMonsters = new List<NetworkObject>();
 
+    [field:SerializeField] public int MonsterCount { get; private set; }
+
+    [field:SerializeField] public bool AllMonsterExorcised { get; private set; } = false;
+
     public void SpawnMonster(Transform spawnPos, MonsterType monsterType)
     {
         if(!IsHost) return;
@@ -57,6 +61,26 @@ public class MonsterManager : NetworkBehaviour
             }
         }
         return null;
+    }
+
+    public void MonsterCountAdd()
+    {
+        if(!IsHost) return;
+
+        MonsterCount++;
+    }
+
+    public void ExorcisedMonster()
+    {
+        if(!IsHost) return;
+
+        MonsterCount--;
+
+        if(MonsterCount <= 0)
+        {
+            AllMonsterExorcised = true;
+            GameStateManager.Instance.GameFinished(GameState.GameWon);
+        }
     }
 }
 

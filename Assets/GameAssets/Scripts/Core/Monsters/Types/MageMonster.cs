@@ -13,7 +13,7 @@ public class MageMonster : Monster
 
     protected override void Attack()
     {
-        if(!canAttack) return;
+        if(!canAttack || isDead) return;
 
         if(coroutine!=null) StopCoroutine(coroutine);
 

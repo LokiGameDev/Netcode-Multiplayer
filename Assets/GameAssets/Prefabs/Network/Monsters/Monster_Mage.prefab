@@ -148,7 +148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1588055017
+  GlobalObjectIdHash: 3091903204
   InScenePlacedSourceGlobalObjectIdHash: 3013398429
   DeferredDespawnTick: 0
   Ownership: 1
@@ -235,6 +235,10 @@ MonoBehaviour:
       NameHash: -2123461723
       Synchronize: 1
       ParameterType: 4
+    - name: Exorcise
+      NameHash: -164129748
+      Synchronize: 1
+      ParameterType: 9
   AnimatorParametersExpanded: 0
 --- !u!136 &2602409907070114537
 CapsuleCollider:

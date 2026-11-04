@@ -28,6 +28,11 @@ public class GameManager : MonoBehaviour
         if(instance==null) instance = this;
     }
 
+    private void Start()
+    {
+        AdsManager.Instance.ShowBannerAd();
+    }
+
     [Tooltip("Manager used to process gem purchases.")]
     [SerializeField] private GemsPurchaseManager gemsPurchaseManager;
     [Tooltip("UI component that displays purchased gems.")]
@@ -68,5 +73,21 @@ public class GameManager : MonoBehaviour
     public void LoadControlsChangeScene()
     {
         SceneManager.LoadScene("Checker");
+    }
+
+    public void ShowBannerAds()
+    {
+        AdsManager.Instance.ShowBannerAd();
+    }
+
+    public void HideBannerAds()
+    {
+        AdsManager.Instance.HideBannerAd();
+    }
+
+    public void RewardedAdCompleted()
+    {
+        Debug.Log("[GAME MANAGER] Player watched ad completely");
+        gemsPurchaseManager.WatchedRewardedAd();
     }
 }

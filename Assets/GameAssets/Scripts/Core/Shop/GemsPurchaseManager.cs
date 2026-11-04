@@ -10,8 +10,11 @@ public class GemsPurchaseManager : MonoBehaviour
     [SerializeField] private TMP_Text gemsInfoText;
     [Tooltip("Text displaying the selected real-world price.")]
     [SerializeField] private TMP_Text realMoneyInfoText;
+    [SerializeField] private ShowNotification showNotification;
 
     private int currentGemsForPurchase = 0;
+
+    private bool isWatchingAd = false;
 
     /// <summary>Hides the confirmation panel when the manager starts.</summary>
     private void Start()
@@ -35,6 +38,33 @@ public class GemsPurchaseManager : MonoBehaviour
     {
         PlayerPrefs.SetInt("PlayerGems", PlayerPrefs.GetInt("PlayerGems") + currentGemsForPurchase);
         GameManager.Instance.PlayerBoughtGems(currentGemsForPurchase);
+        currentGemsForPurchase = 0;
+        confirmPurchasePanel.SetActive(false);
+    }
+
+    public void WatchAdForGems(int noOfGems)
+    {
+        if(!AdsManager.Instance.IsRewardedAdReady())
+        {
+            showNotification.ShowText("Ad not available");
+            return;
+        }
+
+        currentGemsForPurchase = noOfGems;
+
+        isWatchingAd = true;
+
+        AdsManager.Instance.ShowRewardedAd();
+    }
+
+    public void WatchedRewardedAd()
+    {
+        if(!isWatchingAd) return;
+
+        isWatchingAd = false;
+        PlayerPrefs.SetInt("PlayerGems", PlayerPrefs.GetInt("PlayerGems") + currentGemsForPurchase);
+        GameManager.Instance.PlayerBoughtGems(currentGemsForPurchase);
+        currentGemsForPurchase = 0;
         confirmPurchasePanel.SetActive(false);
     }
 }

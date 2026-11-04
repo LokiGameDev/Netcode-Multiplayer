@@ -130,12 +130,18 @@ public class GameStateManager : NetworkBehaviour
     /// <summary>Removes a disconnected player from the count.</summary>
     private void PlayerDisconnected(ulong obj)
     {
-        UIManager.Instance.PlayerLeftNotificationRpc(InGamePlayersList[obj]);
+        PlayerLeftNotificationRpc(InGamePlayersList[obj]);
         PlayerLeft(InGamePlayersList[obj]);
         InGamePlayersList.Remove(obj);
         playerCount.Value -= 1;
         currentAlivePlayers.Value -= 1;
         Debug.Log($"[GAME STATE MANAGER] Plyers: {playerCount.Value}, Alive: {currentAlivePlayers.Value}");
+    }
+
+    [Rpc(SendTo.Everyone)]
+    private void PlayerLeftNotificationRpc(string name)
+    {
+        UIManager.Instance.PlayerLeftNotification(name);
     }
 
     /// <summary>Updates the UI when the networked game state changes.</summary>
@@ -278,8 +284,34 @@ public class GameStateManager : NetworkBehaviour
     {
         AudioManager.Instance.ResumeMusic();
 
-        if(gameState == GameState.GameWon) currentGameState.Value = GameState.GameWon;
+        if(!IsHost) return;
+
+        if(gameState == GameState.GameWon)
+        {
+            if(TaskManager.Instance.AllTasksCompleted && MonsterManager.Instance.AllMonsterExorcised)
+            {
+                currentGameState.Value = GameState.GameWon;
+            }
+            else
+            {
+                if(TaskManager.Instance.AllTasksCompleted)
+                {
+                    NotifyEveryoneRpc("All Tasks are completed.\nExorcise all monsters to win.");
+                }
+                else
+                {
+                    NotifyEveryoneRpc("All Monsters are exorcised.\nComplete all tasks to win.");
+                }
+            }
+        }
         else if(gameState == GameState.GameLost) currentGameState.Value = GameState.GameLost;
+    }
+
+    [Rpc(SendTo.Everyone)]
+    private void NotifyEveryoneRpc(string msg)
+    {
+        Debug.Log("[SERVER] Notified all clients a message");
+        UIManager.Instance.NotifyMessage(msg);
     }
 
     /// <summary>Adds a player name to the waiting list.</summary>

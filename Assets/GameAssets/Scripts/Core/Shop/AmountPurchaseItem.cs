@@ -20,7 +20,7 @@ public class AmountPurchaseItem : MonoBehaviour
     private void Start()
     {
         realMoneyText.text = $"$ {RealWorldAmount}";
-        gemsAmountText.text = $"{AmountOfGems}";
+        gemsAmountText.text = $"{AmountOfGems} Gems";
         gemsPurchaseManager = GameManager.Instance.GetGemsPurchaseManager();
     }
 

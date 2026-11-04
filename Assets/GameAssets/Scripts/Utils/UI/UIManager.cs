@@ -17,6 +17,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameObject playerDeadControlPanel;
     [Tooltip("Text used for temporary debug values.")]
     [SerializeField] private TMP_Text debugText;
+    [SerializeField] private InGameNotification inGameNotification;
 
     [SerializeField] private Transform playerListUIContainer;
     [SerializeField] private PlayerUIListItem playerUIItem;
@@ -204,13 +205,18 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    [Rpc(SendTo.Everyone)]
-    public void PlayerLeftNotificationRpc(string name)
+    public void PlayerLeftNotification(string name)
     {
         Debug.Log("[UI MANAGER] Player left: " + name);
         if(GameStateManager.Instance.GetCurrentGameState() == GameState.Playing)
         {
             gameHUD.PlayeLeft(name);
         }
+    }
+
+    public void NotifyMessage(string msg)
+    {
+        Debug.Log("[CLIENT] Notified all clients a message");
+        inGameNotification.NotifyInformation(msg);
     }
 }

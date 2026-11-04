@@ -25,7 +25,7 @@ public class PoisonBall : MonoBehaviour
 
     private void OnTriggerEnter(Collider collider)
     {
-        if(collider.CompareTag("Monsters") || collider.CompareTag("Tasks")) return;
+        if(collider.CompareTag("Monsters") || collider.CompareTag("Tasks") || collider.CompareTag("Triggers")) return;
 
         if(collider.CompareTag("Player") && !isAttacked)
         {

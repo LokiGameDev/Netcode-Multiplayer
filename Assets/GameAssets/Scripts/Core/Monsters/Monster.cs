@@ -4,7 +4,7 @@ using Unity.Netcode.Components;
 using UnityEngine;
 using UnityEngine.AI;
 
-public class Monster : NetworkBehaviour
+public class Monster : NetworkBehaviour, IExorciseable
 {
     [Header("Monster Settings")]
     [Tooltip("Movement speed of the monster")]
@@ -70,7 +70,13 @@ public class Monster : NetworkBehaviour
     {
         if(!IsHost) return;
 
-        if(isDead) return;
+        if(isDead)
+        {
+            currentTarget = null;
+            navMeshAgent.isStopped = true;
+            navMeshAgent.velocity = Vector3.zero;
+            return;
+        }
 
         if(currentTarget == null) currentTarget = GetNearestTarget();
 
@@ -193,5 +199,18 @@ public class Monster : NetworkBehaviour
         monsterAnim.SetBool("Attacking", false);
         canAttack = true;
         isAttacking = false;
+    }
+
+    public void Exorcise()
+    {
+        isDead = true;
+        monsterAnim.SetTrigger("Exorcise");
+        StartCoroutine(DespawnMonster());
+    }
+
+    private IEnumerator DespawnMonster()
+    {
+        yield return new WaitForSeconds(3);
+        GetComponent<NetworkObject>().Despawn();
     }
 }

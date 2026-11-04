@@ -7,6 +7,11 @@ public class MonsterSpawnTrigger : MonoBehaviour
 
     private bool isSpawned = false;
 
+    private void Start()
+    {
+        MonsterManager.Instance.MonsterCountAdd();
+    }
+
     public void OnTriggerEnter(Collider collider)
     {
         if(collider.CompareTag("Player") && !isSpawned)
