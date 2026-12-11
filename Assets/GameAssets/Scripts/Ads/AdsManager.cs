@@ -7,6 +7,9 @@ public class AdsManager : MonoBehaviour
     [SerializeField] private RewardedAds rewardedAds;
     [SerializeField] private BannerAds bannerAds;
 
+    [SerializeField] private bool ShouldBuildWithADs = true;
+    public bool CanShowADs { get => ShouldBuildWithADs; }
+
     private static AdsManager instance;
     public static AdsManager Instance
     {
@@ -42,6 +45,11 @@ public class AdsManager : MonoBehaviour
         interstitialAds.LoadInterstitialAd();
         rewardedAds.LoadRewardAd();
         bannerAds.LoadBannerAd();
+
+        if(!ShouldBuildWithADs)
+        {
+            HideBannerAd();
+        }
     }
 
     public void ShowBannerAd()

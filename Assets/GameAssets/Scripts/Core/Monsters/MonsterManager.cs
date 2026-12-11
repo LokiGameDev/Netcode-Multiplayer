@@ -36,6 +36,18 @@ public class MonsterManager : NetworkBehaviour
 
     private List<NetworkObject> spawnedMonsters = new List<NetworkObject>();
 
+    public NetworkVariable<int> monsterCountNetworked = new NetworkVariable<int>(
+        0,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server
+    );
+
+    public NetworkVariable<int> monsterExorcisedNetworked = new NetworkVariable<int>(
+        0,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server
+    );
+
     [field:SerializeField] public int MonsterCount { get; private set; }
 
     [field:SerializeField] public bool AllMonsterExorcised { get; private set; } = false;
@@ -68,15 +80,16 @@ public class MonsterManager : NetworkBehaviour
         if(!IsHost) return;
 
         MonsterCount++;
+        monsterCountNetworked.Value += 1;
     }
 
     public void ExorcisedMonster()
     {
         if(!IsHost) return;
 
-        MonsterCount--;
+        monsterExorcisedNetworked.Value += 1;
 
-        if(MonsterCount <= 0)
+        if(monsterExorcisedNetworked.Value >= monsterCountNetworked.Value)
         {
             AllMonsterExorcised = true;
             GameStateManager.Instance.GameFinished(GameState.GameWon);
@@ -87,5 +100,7 @@ public class MonsterManager : NetworkBehaviour
 public enum MonsterType
 {
     Skeleton,
-    Mage
+    Mage,
+    Warrior,
+    Crippler
 }

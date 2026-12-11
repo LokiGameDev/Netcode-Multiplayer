@@ -42,6 +42,8 @@ public class BannerAds : MonoBehaviour
 
     public void ShowBannerAd()
     {
+        if(!AdsManager.Instance.CanShowADs) return;
+        
         BannerOptions options = new BannerOptions
         {
             showCallback = BannerShown,

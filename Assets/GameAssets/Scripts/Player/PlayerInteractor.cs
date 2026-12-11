@@ -16,16 +16,21 @@ public class PlayerInteractor : NetworkBehaviour
     [Tooltip("Tracks tasks assigned to this player.")]
     [SerializeField] PlayerTaskManager playerTaskManager;
     [SerializeField] PlayerManager playerManager;
+    [SerializeField] GameObject crippledUI;
 
     private IInteractable currentInteractable;
 
     private ITask currentTask;
+
+    private bool canInteract = false;
 
     /// <summary>Subscribes the local player to interaction input.</summary>
     public override void OnNetworkSpawn()
     {
         if(!IsOwner) return;
 
+        canInteract = true;
+        crippledUI.SetActive(false);
         playerTaskManager = GetComponent<PlayerTaskManager>();
         playerManager = GetComponent<PlayerManager>();
         inputReader.PlayerInteractEvent += PlayerInteract;
@@ -44,6 +49,8 @@ public class PlayerInteractor : NetworkBehaviour
     /// <summary>Activates the current interactable or assigned task.</summary>
     private void PlayerInteract()
     {
+        if(!canInteract) return;
+
         if(currentTask!=null)
         {
             currentTask?.Interact();
@@ -137,6 +144,12 @@ public class PlayerInteractor : NetworkBehaviour
                 }
             }
         }
+    }
+
+    public void PlayerInteractingState(bool state)
+    {
+        canInteract = state;
+        crippledUI.SetActive(!state);
     }
 
     private void PlayerStateChanged(bool oldValue, bool newValue)

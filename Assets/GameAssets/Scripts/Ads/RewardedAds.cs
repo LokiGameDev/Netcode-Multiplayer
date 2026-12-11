@@ -25,6 +25,12 @@ public class RewardedAds : MonoBehaviour, IUnityAdsLoadListener, IUnityAdsShowLi
 
     public void ShowRewardAd()
     {
+        if(!AdsManager.Instance.CanShowADs)
+        {
+            GameManager.Instance.ShowNotification("Not available yet!");
+            return;
+        }
+
         Advertisement.Show(adUnitID, this);
         LoadRewardAd();
     }

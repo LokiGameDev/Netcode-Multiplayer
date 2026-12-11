@@ -252,7 +252,7 @@ GameObject:
   - component: {fileID: 2964417413744831681}
   - component: {fileID: 2281504212026346166}
   - component: {fileID: 6467636798456074762}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: lightpost-single
   m_TagString: Untagged
   m_Icon: {fileID: 0}

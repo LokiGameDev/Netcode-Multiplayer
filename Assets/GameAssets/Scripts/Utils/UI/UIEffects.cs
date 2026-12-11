@@ -18,6 +18,8 @@ public class UIEffects : MonoBehaviour
     [SerializeField] private CanvasGroup canvasGroup;
     [Tooltip("Default fade duration in seconds.")]
     [SerializeField] private float defaultFadeDuration = 0.5f;
+    [Tooltip("Default fade in and out duration in seconds.")]
+    [SerializeField] private float fadeInAndOutDuration = 0.5f;
     [Tooltip("Delay before a fade starts.")]
     [SerializeField] private float waitBeforeStartingDuration = 0;
     [Tooltip("Delay after a fade completes.")]
@@ -56,6 +58,9 @@ public class UIEffects : MonoBehaviour
     public UnityEvent OnFadeStarted;
     [Tooltip("Invoked when a fade completes.")]
     public UnityEvent OnFadeCompleted;
+
+    [Tooltip("Invoked when a effect completes.")]
+    public UnityEvent OnEffectCompleted;
     
 
     /// <summary>Finds missing UI references and stores the final panel position.</summary>
@@ -111,6 +116,60 @@ public class UIEffects : MonoBehaviour
         StartFade(0f, duration);
     }
 
+    private void FadeInAndOut()
+    {
+        if (currentCoroutine != null)
+            StopCoroutine(currentCoroutine);
+
+        currentCoroutine = StartCoroutine(FadeInAndOutRoutine());
+    }
+
+    private IEnumerator FadeInAndOutRoutine()
+    {
+        yield return new WaitForSeconds(waitBeforeStartingDuration);
+
+        gameObject.SetActive(true);
+        canvasGroup.blocksRaycasts = true;
+        canvasGroup.interactable = true;
+
+        float elapsed = 0f;
+
+        while (elapsed < fadeInAndOutDuration)
+        {
+            elapsed += Time.deltaTime;
+
+            canvasGroup.alpha = Mathf.Lerp(
+                0,
+                1,
+                elapsed / fadeInAndOutDuration);
+
+            yield return null;
+        }
+
+        yield return new WaitForSeconds(defaultFadeDuration);
+
+        elapsed = 0;
+
+        while (elapsed < fadeInAndOutDuration)
+        {
+            elapsed += Time.deltaTime;
+
+            canvasGroup.alpha = Mathf.Lerp(
+                1,
+                0,
+                elapsed / fadeInAndOutDuration);
+
+            yield return null;
+        }
+
+        canvasGroup.blocksRaycasts = false;
+        canvasGroup.interactable = false;
+
+        yield return new WaitForSeconds(waitBeforeCompletionDuration);
+
+        OnEffectCompleted?.Invoke();
+    }
+
     /// <summary>Starts a fade coroutine toward the target alpha.</summary>
     private void StartFade(float targetAlpha, float duration)
     {
@@ -160,6 +219,8 @@ public class UIEffects : MonoBehaviour
 
         currentCoroutine = null;
         OnFadeCompleted?.Invoke();
+
+        OnEffectCompleted?.Invoke();
     }
 
     #endregion
@@ -203,6 +264,9 @@ public class UIEffects : MonoBehaviour
             case UIEffectType.FadeOut:
                 StartFadeEffect(UIEffectType.FadeOut);
                 break;
+            case UIEffectType.FadeInAndOut:
+                FadeInAndOut();
+                break;
             case UIEffectType.ScaleEffect:
                 StartscalingEffect();
                 break;
@@ -226,7 +290,10 @@ public class UIEffects : MonoBehaviour
                 FadeIn();
                 break;
             case UIEffectType.FadeOut:
-            FadeOut();
+                FadeOut();
+                break;
+            case UIEffectType.FadeInAndOut:
+                FadeInAndOut();
                 break;
         }
     }
@@ -260,6 +327,8 @@ public class UIEffects : MonoBehaviour
         }
 
         panel.anchoredPosition = target;
+
+        OnEffectCompleted?.Invoke();
     }
 
     #endregion
@@ -352,7 +421,8 @@ public enum UIEffectType
     RightSlide,
     ScaleEffect,
     RotateAround,
-    UpAndDown
+    UpAndDown,
+    FadeInAndOut
 }
 
 /// <summary>Events that can start a UI effect.</summary>

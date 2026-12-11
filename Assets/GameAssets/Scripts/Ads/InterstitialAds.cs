@@ -24,6 +24,8 @@ public class InterstitialAds : MonoBehaviour, IUnityAdsLoadListener, IUnityAdsSh
 
     public void ShowInterstitialAd()
     {
+        if(!AdsManager.Instance.CanShowADs) return;
+        
         Advertisement.Show(adUnitID, this);
         LoadInterstitialAd();
     }

@@ -44,8 +44,8 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.9960785, g: 0.9960785, b: 0.23137257, a: 1}
-  m_Intensity: 0.5
-  m_Range: 5
+  m_Intensity: 0.35
+  m_Range: 3.5
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -284,8 +284,8 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.9960785, g: 0.9960785, b: 0.23137257, a: 1}
-  m_Intensity: 0.5
-  m_Range: 5
+  m_Intensity: 0.35
+  m_Range: 3.5
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -411,8 +411,8 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.9960785, g: 0.9960785, b: 0.23137257, a: 1}
-  m_Intensity: 0.5
-  m_Range: 5
+  m_Intensity: 0.35
+  m_Range: 3.5
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -538,8 +538,8 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.9960785, g: 0.9960785, b: 0.23137257, a: 1}
-  m_Intensity: 0.5
-  m_Range: 5
+  m_Intensity: 0.35
+  m_Range: 3.5
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -989,7 +989,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 9.92009, y: 0.5, z: 8.5208}
-  m_LocalScale: {x: 4, y: 4, z: 4}
+  m_LocalScale: {x: 5, y: 5, z: 5}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4507665260260411020}

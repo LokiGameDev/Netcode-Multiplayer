@@ -381,6 +381,10 @@ MonoBehaviour:
       NameHash: -2123461723
       Synchronize: 1
       ParameterType: 4
+    - name: Exorcise
+      NameHash: -164129748
+      Synchronize: 1
+      ParameterType: 9
   AnimatorParametersExpanded: 0
 --- !u!136 &6070455094723652908
 CapsuleCollider:
@@ -427,6 +431,7 @@ MonoBehaviour:
   navMeshAgent: {fileID: 4597043543950684453}
   attackHitBox: {fileID: 8231905753811185105}
   attackEffects: {fileID: 9076273044627283471}
+  facingEnemySpeed: 180
 --- !u!195 &4597043543950684453
 NavMeshAgent:
   m_ObjectHideFlags: 0

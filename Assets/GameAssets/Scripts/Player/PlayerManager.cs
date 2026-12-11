@@ -16,6 +16,7 @@ public class PlayerManager : NetworkBehaviour
     [Tooltip("Applies the player's selected skin.")]
     [SerializeField] private PlayerSkinManager playerSkinManager;
     [SerializeField] private PlayerAnimationManager playerAnimationManager;
+    [SerializeField] private PlayerInteractor playerInteractor;
     [SerializeField] private Rigidbody playerRigidBody;
     [SerializeField] private Collider playerCollider;
     [SerializeField] private PlayerReviver playerReviver;
@@ -30,6 +31,12 @@ public class PlayerManager : NetworkBehaviour
 
     public NetworkVariable<bool> IsAlive = new(
         true,
+        readPerm: NetworkVariableReadPermission.Everyone,
+        writePerm: NetworkVariableWritePermission.Owner
+    );
+
+    public NetworkVariable<bool> IsCrippled = new(
+        false,
         readPerm: NetworkVariableReadPermission.Everyone,
         writePerm: NetworkVariableWritePermission.Owner
     );
@@ -84,6 +91,36 @@ public class PlayerManager : NetworkBehaviour
         playerAnimationManager.PlayerStateChange(PlayerState.Dead);
 
         AchievementManager.Instance.Unlock("FIRST_DEATH");
+    }
+
+    [Rpc(SendTo.SpecifiedInParams)]
+    public void PlayerGotCrippledRpc(RpcParams rpcParams = default)
+    {
+        if(IsCrippled.Value) return;
+
+        Debug.Log("[Cleint] Player got crippled");
+
+        IsCrippled.Value = true;
+
+        StartCoroutine(CameraAttackShakeEffect());
+
+        // To-Do : Write the cripple function for player
+        playerInteractor.PlayerInteractingState(false);
+
+        UIManager.Instance.PlayerCrippleState(true);
+    }
+
+    [Rpc(SendTo.SpecifiedInParams)]
+    public void PlayerGotCrippleCureRpc(RpcParams rpcParams = default)
+    {
+        if(!IsCrippled.Value) return;
+
+        IsCrippled.Value = false;
+
+        // To-Do : Write the cripple function for player
+        playerInteractor.PlayerInteractingState(true);
+
+        UIManager.Instance.PlayerCrippleState(false);
     }
 
     [Rpc(SendTo.SpecifiedInParams)]

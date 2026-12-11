@@ -219,4 +219,9 @@ public class UIManager : MonoBehaviour
         Debug.Log("[CLIENT] Notified all clients a message");
         inGameNotification.NotifyInformation(msg);
     }
+
+    public void PlayerCrippleState(bool state)
+    {
+        mobileControls.InteractButtonState(state);
+    }
 }

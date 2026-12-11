@@ -37,6 +37,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GemsPurchaseManager gemsPurchaseManager;
     [Tooltip("UI component that displays purchased gems.")]
     [SerializeField] private GemsBoughtShower gemsBoughtShower;
+    [SerializeField] private ShowNotification showNotification;
 
     public UnityEvent PlayerGemsAmountChanged;
 
@@ -89,5 +90,10 @@ public class GameManager : MonoBehaviour
     {
         Debug.Log("[GAME MANAGER] Player watched ad completely");
         gemsPurchaseManager.WatchedRewardedAd();
+    }
+
+    public void ShowNotification(string msg)
+    {
+        showNotification.ShowText(msg);
     }
 }

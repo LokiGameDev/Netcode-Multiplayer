@@ -4874,6 +4874,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: AdsManager
       objectReference: {fileID: 0}
+    - target: {fileID: 1623445840167067080, guid: 8ba1048a49a29734a8899f1353003ae8, type: 3}
+      propertyPath: ShouldBuildWithADs
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8302640568524555130, guid: 8ba1048a49a29734a8899f1353003ae8, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

@@ -186,6 +186,15 @@ public class Monster : NetworkBehaviour, IExorciseable
         GameStateManager.Instance.AttackedPlayerRpc(player.GetComponent<NetworkObject>().OwnerClientId);
     }
 
+    public virtual void CrippledPlayer(GameObject player)
+    {
+        if(!IsHost) return;
+        
+        Debug.Log($"Crippled player: {player.GetComponent<PlayerManager>().PlayerName.Value}");
+
+        GameStateManager.Instance.CrippledPlayerRpc(player.GetComponent<NetworkObject>().OwnerClientId);
+    }
+
     private IEnumerator ResurrectTime()
     {
         yield return new WaitForSeconds(resurrectTime);
@@ -201,7 +210,7 @@ public class Monster : NetworkBehaviour, IExorciseable
         isAttacking = false;
     }
 
-    public void Exorcise()
+    public virtual void Exorcise()
     {
         isDead = true;
         monsterAnim.SetTrigger("Exorcise");

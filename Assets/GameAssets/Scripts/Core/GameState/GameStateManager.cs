@@ -47,6 +47,12 @@ public class GameStateManager : NetworkBehaviour
         NetworkVariableWritePermission.Server
     );
 
+    NetworkVariable<int> currentNonCrippledPlayers = new NetworkVariable<int>(
+        0,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server
+    );
+
     NetworkVariable<GameState> currentGameState = new NetworkVariable<GameState>(
         GameState.None,
         NetworkVariableReadPermission.Everyone,
@@ -79,6 +85,7 @@ public class GameStateManager : NetworkBehaviour
         
         playerCount.Value += 1;
         currentAlivePlayers.Value += 1;
+        currentNonCrippledPlayers.Value += 1;
         maxPlayerCount.Value = HostSingleton.Instance.GameManager.currentLobby.MaxPlayers;
         PlayerJoined(HostSingleton.Instance.GameManager.NetworkServer.GetUserDataByClientId(OwnerClientId).userName);
         currentGameState.Value = GameState.WaitingForPlayers;
@@ -121,6 +128,7 @@ public class GameStateManager : NetworkBehaviour
     {
         playerCount.Value += 1;
         currentAlivePlayers.Value += 1;
+        currentNonCrippledPlayers.Value += 1;
         UserData user = HostSingleton.Instance.GameManager.NetworkServer.GetUserDataByClientId(obj);
         InGamePlayersList[obj] = user.userName;
         PlayerJoined(user.userName);
@@ -135,6 +143,7 @@ public class GameStateManager : NetworkBehaviour
         InGamePlayersList.Remove(obj);
         playerCount.Value -= 1;
         currentAlivePlayers.Value -= 1;
+        currentNonCrippledPlayers.Value -= 1;
         Debug.Log($"[GAME STATE MANAGER] Plyers: {playerCount.Value}, Alive: {currentAlivePlayers.Value}");
     }
 
@@ -181,6 +190,7 @@ public class GameStateManager : NetworkBehaviour
     private void StartGame()
     {
         UIManager.Instance.ShowCurrentPanel(GameState.Playing);
+        
         if(!IsHost) return;
         HostSingleton.Instance.GameManager.UpdateLobbyOptions(true);
     }
@@ -343,6 +353,11 @@ public class GameStateManager : NetworkBehaviour
         GameFinished(GameState.GameLost);
     }
 
+    private void GameOverByAllPlayersCrippled()
+    {
+        GameFinished(GameState.GameLost);
+    }
+
     public bool IsPlayerOwner(string name)
     {
         GameObject playerObject = NetworkManager.Singleton.LocalClient.PlayerObject.gameObject;
@@ -383,6 +398,40 @@ public class GameStateManager : NetworkBehaviour
         SendPlayerStateToAllClientsRpc(player.PlayerName.Value.ToString(), false);
         
         Debug.Log($"[SERVER] Player got attacked: {player.PlayerName.Value}");
+    }
+
+    [Rpc(SendTo.Server)]
+    public void CrippledPlayerRpc(ulong clientID)
+    {
+        if (!NetworkManager.Singleton.ConnectedClients.TryGetValue(clientID, out Unity.Netcode.NetworkClient client)) return;
+
+        PlayerManager player = client.PlayerObject.GetComponent<PlayerManager>();
+
+        player.PlayerGotCrippledRpc(RpcTarget.Single(clientID, RpcTargetUse.Temp));
+
+        currentNonCrippledPlayers.Value -= 1;
+
+        // if(currentNonCrippledPlayers.Value <= 0) GameOverByAllPlayersCrippled();
+
+        // SendPlayerStateToAllClientsRpc(player.PlayerName.Value.ToString(), false);
+        
+        Debug.Log($"[SERVER] Player got crippled: {player.PlayerName.Value}, Total non crippled: {currentNonCrippledPlayers.Value}");
+    }
+
+    [Rpc(SendTo.Server)]
+    public void CrippleCurePlayerRpc(ulong clientID)
+    {
+        if (!NetworkManager.Singleton.ConnectedClients.TryGetValue(clientID, out Unity.Netcode.NetworkClient client)) return;
+
+        PlayerManager player = client.PlayerObject.GetComponent<PlayerManager>();
+
+        player.PlayerGotCrippleCureRpc(RpcTarget.Single(clientID, RpcTargetUse.Temp));
+
+        currentNonCrippledPlayers.Value += 1;
+
+        // SendPlayerStateToAllClientsRpc(player.PlayerName.Value.ToString(), false);
+        
+        Debug.Log($"[SERVER] Player got cured from cripple: {player.PlayerName.Value}, Total non crippled: {currentNonCrippledPlayers.Value}");
     }
 
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]

@@ -69,4 +69,11 @@ public class MobileControlEnabler : MonoBehaviour
         jumpRectTransform.localPosition = controlSaveData.jumpPosition.ToVector2();
         interactTransform.localPosition = controlSaveData.interactPosition.ToVector2();
     }
+
+    public void InteractButtonState(bool state)
+    {
+        // state refers to the cripple state. True refers that player is crippled.
+
+        interactTransform.gameObject.SetActive(!state);
+    }
 }

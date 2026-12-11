@@ -5016,6 +5016,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   gemsPurchaseManager: {fileID: 259171380}
   gemsBoughtShower: {fileID: 565543692}
+  showNotification: {fileID: 2117852074}
   PlayerGemsAmountChanged:
     m_PersistentCalls:
       m_Calls:
