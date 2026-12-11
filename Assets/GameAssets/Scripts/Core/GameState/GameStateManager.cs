@@ -395,7 +395,7 @@ public class GameStateManager : NetworkBehaviour
 
         if(currentAlivePlayers.Value <= 0) GameOverByPlayersDeath();
 
-        SendPlayerStateToAllClientsRpc(player.PlayerName.Value.ToString(), false);
+        SendPlayerStateToAllClientsRpc(player.PlayerName.Value.ToString(), false, player.IsCrippled.Value);
         
         Debug.Log($"[SERVER] Player got attacked: {player.PlayerName.Value}");
     }
@@ -413,7 +413,7 @@ public class GameStateManager : NetworkBehaviour
 
         // if(currentNonCrippledPlayers.Value <= 0) GameOverByAllPlayersCrippled();
 
-        // SendPlayerStateToAllClientsRpc(player.PlayerName.Value.ToString(), false);
+        SendPlayerStateToAllClientsRpc(player.PlayerName.Value.ToString(), player.IsAlive.Value, true);
         
         Debug.Log($"[SERVER] Player got crippled: {player.PlayerName.Value}, Total non crippled: {currentNonCrippledPlayers.Value}");
     }
@@ -429,7 +429,7 @@ public class GameStateManager : NetworkBehaviour
 
         currentNonCrippledPlayers.Value += 1;
 
-        // SendPlayerStateToAllClientsRpc(player.PlayerName.Value.ToString(), false);
+        SendPlayerStateToAllClientsRpc(player.PlayerName.Value.ToString(), player.IsAlive.Value, false);
         
         Debug.Log($"[SERVER] Player got cured from cripple: {player.PlayerName.Value}, Total non crippled: {currentNonCrippledPlayers.Value}");
     }
@@ -450,15 +450,15 @@ public class GameStateManager : NetworkBehaviour
 
         currentAlivePlayers.Value += 1;
         
-        SendPlayerStateToAllClientsRpc(player.PlayerName.Value.ToString(), true);
+        SendPlayerStateToAllClientsRpc(player.PlayerName.Value.ToString(), true, player.IsCrippled.Value);
 
         Debug.Log($"[SERVER] Player got revived: {player.PlayerName.Value}");
     }
 
     [Rpc(SendTo.Everyone)]
-    private void SendPlayerStateToAllClientsRpc(string name, bool state)
+    private void SendPlayerStateToAllClientsRpc(string name, bool aliveState, bool crippleState)
     {
-        UIManager.Instance.PlayerStateChanged(name, state);
+        UIManager.Instance.PlayerStateChanged(name, aliveState, crippleState);
     }
 
     [Rpc(SendTo.Everyone)]

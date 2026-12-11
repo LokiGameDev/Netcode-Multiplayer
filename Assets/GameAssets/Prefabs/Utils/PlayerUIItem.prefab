@@ -343,10 +343,12 @@ MonoBehaviour:
   strikeLine: {fileID: 9048849544065304821}
   aliveColor: {r: 1, g: 1, b: 1, a: 1}
   deadColor: {r: 1, g: 0.08940247, b: 0, a: 1}
+  crippledColor: {r: 0.5803922, g: 0.9176471, b: 0.30588236, a: 1}
   playerIconImage: {fileID: 4158391168768510877}
   ownerBorder: {fileID: 1375138158560995889}
   playerAliveIcon: {fileID: 21300000, guid: 4fe24ab0d02b9b0469dcaa6653f47e14, type: 3}
   playerDeadIcon: {fileID: 21300000, guid: c10a15f11b7a97548a3677feebe40c32, type: 3}
+  playerCrippledIcon: {fileID: 21300000, guid: 6492bd6a094dddf44af7c11922699da6, type: 3}
   strikeDuration: 1
   PlayerName: 
 --- !u!1 &6062913193435631003

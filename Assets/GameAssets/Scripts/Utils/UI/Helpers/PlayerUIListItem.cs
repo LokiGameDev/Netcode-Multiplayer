@@ -13,6 +13,8 @@ public class PlayerUIListItem : MonoBehaviour
     [SerializeField] private Color aliveColor;
     [Tooltip("Text color used after the player is dead.")]
     [SerializeField] private Color deadColor;
+    [Tooltip("Text color used after the player is crippled.")]
+    [SerializeField] private Color crippledColor;
     [Tooltip("Icon showing the player alive state.")]
     [SerializeField] private Image playerIconImage;
     [Tooltip("Border shown around the owner player.")]
@@ -20,6 +22,7 @@ public class PlayerUIListItem : MonoBehaviour
 
     [SerializeField] private Sprite playerAliveIcon;
     [SerializeField] private Sprite playerDeadIcon;
+    [SerializeField] private Sprite playerCrippledIcon;
 
     [SerializeField] private float strikeDuration = 1f;
 
@@ -44,12 +47,13 @@ public class PlayerUIListItem : MonoBehaviour
     }
 
     /// <summary>Marks the task as completed in the UI.</summary>
-    public void PlayerStateChanged(bool state, bool isOwner)
+    public void PlayerStateChanged(bool aliveState, bool isOwner, bool isCrippled)
     {
-        playerIconImage.sprite = state ? playerAliveIcon : playerDeadIcon;
-        playerNameText.color = state ? aliveColor : deadColor;
-        if(isOwner) ownerBorder.GetComponent<Image>().color = state ? aliveColor : deadColor;
-        AnimateStrike(state);
+        playerIconImage.sprite = aliveState ? isCrippled ? playerCrippledIcon : playerAliveIcon : playerDeadIcon;
+        playerNameText.color = aliveState ? isCrippled ? crippledColor : aliveColor : deadColor;
+        
+        if(isOwner) ownerBorder.GetComponent<Image>().color = aliveState ? aliveColor : deadColor;
+        AnimateStrike(aliveState);
     }
 
     public void PlayerWentOffline()

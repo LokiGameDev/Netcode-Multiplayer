@@ -181,13 +181,13 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    public void PlayerStateChanged(string player, bool state)
+    public void PlayerStateChanged(string player, bool aliveState, bool crippleState)
     {
         foreach(var pl in playerItems)
         {
             if(pl.PlayerName == player)
             {
-                pl.PlayerStateChanged(state, GameStateManager.Instance.IsPlayerOwner(player));
+                pl.PlayerStateChanged(aliveState, GameStateManager.Instance.IsPlayerOwner(player), crippleState);
                 break;
             }
         }
