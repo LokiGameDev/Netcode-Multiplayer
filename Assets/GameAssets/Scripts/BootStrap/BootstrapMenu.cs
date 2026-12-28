@@ -41,8 +41,6 @@ public class BootstrapMenu : MonoBehaviour
     /// <summary>Initializes the menu and restores the saved player state.</summary>
     private void Start()
     {
-        Debug.Log(PlayerPrefs.GetString(PlayerName));
-
         loadingBarText.text = "Loading...";
 
         if(!PlayerPrefs.HasKey("PlayerGems"))
@@ -89,15 +87,13 @@ public class BootstrapMenu : MonoBehaviour
     /// <summary>Starts loading the game or opens the name-entry panel.</summary>
     public void StartLoading()
     {
-        Debug.Log("Loading...");
-
         updateManager.StartChecking();
         StartCoroutine(WaitForUpdateCheck());
     }
 
     private IEnumerator WaitForUpdateCheck()
     {
-        Debug.Log("Checking for update status");
+        Debug.Log("[BOOTSTRAP] Checking for update status");
 
         loadingBarText.text = "Checking for updates...";
 
@@ -105,7 +101,7 @@ public class BootstrapMenu : MonoBehaviour
         {
             yield return new WaitForSeconds(1);
         }
-        Debug.Log("Game is up-to date");
+        Debug.Log("[BOOTSTRAP] Game is up-to date");
 
         loadingBarText.text = "Loading...";
 
@@ -144,7 +140,6 @@ public class BootstrapMenu : MonoBehaviour
     /// <summary>Stops the current music and reloads the initial scene.</summary>
     public void ReloadTheGame()
     {
-        Debug.Log("Button Clicked");
         AudioManager.Instance.StopMusic();
         SceneManager.LoadScene(0);
     }

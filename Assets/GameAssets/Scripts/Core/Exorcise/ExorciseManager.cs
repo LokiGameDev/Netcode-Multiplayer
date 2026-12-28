@@ -9,9 +9,10 @@ public class ExorciseManager : NetworkBehaviour
 
     private void Start()
     {
+        if(!IsHost) return;
+
         effectObject = Instantiate(exorciseEffect);
         effectObject.GetComponent<NetworkObject>().Spawn();
-        effectObject.SetActive(false);
     } 
     private void OnTriggerEnter(Collider collider)
     {
@@ -19,12 +20,11 @@ public class ExorciseManager : NetworkBehaviour
         {
             if(IsHost)
             {
-                effectObject.transform.position = collider.transform.position;
-                effectObject.SetActive(true);
                 collider.GetComponent<IExorciseable>().Exorcise();
-
                 MonsterManager.Instance.ExorcisedMonster();
             }
+            effectObject.transform.position = collider.transform.position;
+            effectObject.GetComponent<ExorciseEffectController>().PlayEffect();
         }
     }
 }

@@ -32,8 +32,6 @@ public class PlayerSpawnManager : NetworkBehaviour
 
     private void OnClientConnected(ulong clientId)
     {
-        Debug.Log($"CLIENT CONNECTED: {clientId}");
-
         if (!IsHost)
             return;
 
@@ -42,8 +40,6 @@ public class PlayerSpawnManager : NetworkBehaviour
 
     private void SpawnPlayer(ulong clientId)
     {
-        Debug.Log($"SPAWNING PLAYER FOR: {clientId}");
-
         Transform spawnPoint = spawnPoints[spawnIndex];
 
         GameObject player = Instantiate(

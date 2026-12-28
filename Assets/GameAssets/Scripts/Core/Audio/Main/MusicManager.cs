@@ -59,7 +59,6 @@ public class MusicManager : MonoBehaviour
         activeSource.outputAudioMixerGroup = definition.MixerGroup;
 
         activeSource.Play();
-        Debug.Log("Plying:" + clip.name);
 
         isStartedBackground=true;
     }
@@ -100,7 +99,6 @@ public class MusicManager : MonoBehaviour
             return;
 
         activeSource.clip = clip;
-        Debug.Log("Plying:" + clip.name);
 
         activeSource.Play();
     }

@@ -14,7 +14,7 @@ public class GameManager : MonoBehaviour
         {
             if(instance == null)
             {
-                Debug.Log("Game manager is null");
+                Debug.LogError("Game manager is null");
             }
             return instance;
         }
@@ -88,7 +88,6 @@ public class GameManager : MonoBehaviour
 
     public void RewardedAdCompleted()
     {
-        Debug.Log("[GAME MANAGER] Player watched ad completely");
         gemsPurchaseManager.WatchedRewardedAd();
     }
 

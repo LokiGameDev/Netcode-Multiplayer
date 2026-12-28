@@ -39,16 +39,12 @@ public class OnlineFriendsListManager : NetworkBehaviour
         currentLobbyData.lobbyCode = HostSingleton.Instance.GameManager.GetJoinCode();
         currentLobbyData.lobbyName = HostSingleton.Instance.GameManager.currentLobbyName;
         currentLobbyData.lobbyOwnerName = HostSingleton.Instance.GameManager.hostName;
-
-        Debug.Log($"Current lobby details: {currentLobbyData.lobbyCode}, {currentLobbyData.lobbyName}");
     }
 
     /// <summary>Refreshes displayed online friends and removes stale entries.</summary>
     public void RefreshTheList()
     {
         List<Relationship> friendsList = GetOnlineFriends();
-
-        Debug.Log("Online friends list");
 
         foreach(var frnd in friendsList)
         {
@@ -80,13 +76,6 @@ public class OnlineFriendsListManager : NetworkBehaviour
         Lobby currentLobby = await LobbyService.Instance.GetLobbyAsync(HostSingleton.Instance.GameManager.currentLobby.Id);
 
         bool isAlreadyInLobby = currentLobby.Players.Any(player => player.Id == memberId);
-
-        foreach(Player player in currentLobby.Players)
-        {
-            Debug.Log(player.Id);
-        }
-
-        Debug.Log($"Checked presence of {memberId}: {isAlreadyInLobby}");
 
         return isAlreadyInLobby;
     }

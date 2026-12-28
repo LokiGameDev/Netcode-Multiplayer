@@ -43,8 +43,6 @@ public class ControlPositionSaver : MonoBehaviour
         string json = JsonUtility.ToJson(data, true);
         File.WriteAllText(filePath, json);
 
-        Debug.Log("Saved to: " + filePath);
-
         mobileControlEnabler.PositionsChanged();
     }
 

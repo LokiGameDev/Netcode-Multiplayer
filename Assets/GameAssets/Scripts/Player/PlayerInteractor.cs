@@ -27,10 +27,13 @@ public class PlayerInteractor : NetworkBehaviour
     /// <summary>Subscribes the local player to interaction input.</summary>
     public override void OnNetworkSpawn()
     {
+        playerManager.IsCrippled.OnValueChanged += PlayerCrippleStateChanged;
+
+        crippledUI.SetActive(false);
+
         if(!IsOwner) return;
 
         canInteract = true;
-        crippledUI.SetActive(false);
         playerTaskManager = GetComponent<PlayerTaskManager>();
         playerManager = GetComponent<PlayerManager>();
         inputReader.PlayerInteractEvent += PlayerInteract;
@@ -40,6 +43,8 @@ public class PlayerInteractor : NetworkBehaviour
     /// <summary>Unsubscribes the local player from interaction input.</summary>
     public override void OnNetworkDespawn()
     {
+        playerManager.IsCrippled.OnValueChanged += PlayerCrippleStateChanged;
+
         if(!IsOwner) return;
 
         inputReader.PlayerInteractEvent -= PlayerInteract;
@@ -113,7 +118,6 @@ public class PlayerInteractor : NetworkBehaviour
 
             if (interactable != null && interactable.IsInteractable)
             {
-                Debug.Log("Current interactable: " + collider.gameObject.name);
                 currentInteractable = interactable;
                 break;
             }
@@ -146,10 +150,10 @@ public class PlayerInteractor : NetworkBehaviour
         }
     }
 
-    public void PlayerInteractingState(bool state)
+    private void PlayerCrippleStateChanged(bool oldValue, bool newValue)
     {
-        canInteract = state;
-        crippledUI.SetActive(!state);
+        canInteract = !newValue;
+        crippledUI.SetActive(newValue);
     }
 
     private void PlayerStateChanged(bool oldValue, bool newValue)

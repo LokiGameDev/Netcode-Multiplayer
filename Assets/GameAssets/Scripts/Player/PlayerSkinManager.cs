@@ -65,8 +65,6 @@ public class PlayerSkinManager : NetworkBehaviour
     {
         SkinData currentSkin = skinDatatbase.Get(SkinID.Value.ToString());
 
-        Debug.Log($"{SkinID.Value}: Got {currentSkin.skinID}");
-
         List<GameObject> skins = new List<GameObject>();
 
         for(int i = 0;i < playerSkinRoot.childCount; i++)

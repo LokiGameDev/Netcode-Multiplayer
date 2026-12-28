@@ -37,7 +37,7 @@ public class BannerAds : MonoBehaviour
 
     private void BannerLoaded()
     {
-        Debug.Log("[BANNER AD] Banner ad Loaded successfully");
+        Debug.Log("[AD SYSTEM] Banner ads Loaded successfully");
     }
 
     public void ShowBannerAd()

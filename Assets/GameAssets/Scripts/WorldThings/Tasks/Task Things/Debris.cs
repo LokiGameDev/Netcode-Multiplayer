@@ -57,7 +57,6 @@ public class Debris : NetworkBehaviour, ITask
     /// <summary>Marks the debris task complete.</summary>
     public void CompleteTask()
     {
-        Debug.Log("Completed task");
         isCompleted.Value = true;
         OnCompletionEvent?.Invoke();
     }
@@ -71,8 +70,6 @@ public class Debris : NetworkBehaviour, ITask
     /// <summary>Starts the debris task UI when the task is incomplete.</summary>
     public void Interact()
     {
-        Debug.Log("Interacted");
-
         if(isCompleted.Value) return;
 
         if(coroutine!=null) StopCoroutine(coroutine);

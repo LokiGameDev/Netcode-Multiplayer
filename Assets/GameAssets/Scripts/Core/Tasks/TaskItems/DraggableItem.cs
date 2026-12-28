@@ -34,7 +34,6 @@ public class DraggableItem : MonoBehaviour, IDragHandler, IEndDragHandler
     {
         if (IsInside(rectTransform, TaskFinishItem))
         {
-            Debug.Log("I am inside: " + GetComponent<ITaskFinishItem>().itemName);
             TaskFinishItem.GetComponent<ITaskFinisher>().ItemIsInside(GetComponent<ITaskFinishItem>());
         }
     }

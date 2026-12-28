@@ -173,8 +173,6 @@ public class PlayerMovement : NetworkBehaviour
             );
 
             jumpRequested = false;
-
-            Debug.Log("Player Jumped");
         }
 
         // -------------------------
@@ -290,7 +288,6 @@ public class PlayerMovement : NetworkBehaviour
         {
             jumpRequested = true;
             playerRigidbody.linearVelocity = new Vector3(playerRigidbody.linearVelocity.x, playerJumpForce, playerRigidbody.linearVelocity.z);
-            Debug.Log("Player Jumped");
 
             playerAnimationManager.PlayerStateChange(PlayerState.Jumping);
             footCircleEffect.SetActive(false);

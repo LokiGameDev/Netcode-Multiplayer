@@ -69,8 +69,6 @@ public class CripplerMonster : Monster
         if(!IsHost) return;
         
         if(player.GetComponent<PlayerManager>().IsCrippled.Value) return;
-        
-        Debug.Log($"Crippled player: {player.GetComponent<PlayerManager>().PlayerName.Value}");
 
         GameStateManager.Instance.CrippledPlayerRpc(player.GetComponent<NetworkObject>().OwnerClientId);
 

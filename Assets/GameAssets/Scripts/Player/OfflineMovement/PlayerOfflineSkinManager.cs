@@ -39,8 +39,6 @@ public class PlayerOfflineSkinManager : MonoBehaviour
     {
         SkinData currentSkin = skinDatatbase.Get(SkinID);
 
-        Debug.Log($"{SkinID}: Got {currentSkin.skinID}");
-
         List<GameObject> skins = new List<GameObject>();
 
         for(int i = 0;i < playerSkinRoot.childCount; i++)

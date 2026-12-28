@@ -180,8 +180,6 @@ public class Monster : NetworkBehaviour, IExorciseable
     public void AttackedPlayer(GameObject player)
     {
         if(!IsHost) return;
-        
-        Debug.Log($"Attacked player: {player.GetComponent<PlayerManager>().PlayerName.Value}");
 
         GameStateManager.Instance.AttackedPlayerRpc(player.GetComponent<NetworkObject>().OwnerClientId);
     }
@@ -189,8 +187,6 @@ public class Monster : NetworkBehaviour, IExorciseable
     public virtual void CrippledPlayer(GameObject player)
     {
         if(!IsHost) return;
-        
-        Debug.Log($"Crippled player: {player.GetComponent<PlayerManager>().PlayerName.Value}");
 
         GameStateManager.Instance.CrippledPlayerRpc(player.GetComponent<NetworkObject>().OwnerClientId);
     }

@@ -21,8 +21,6 @@ public class PlayerReviver : MonoBehaviour, IInteractable
 
     public void Interact(ulong clientID)
     {
-        Debug.Log("Interacted");
-
         IsInteractable = false;
 
         playerManager.PlayerGotRevived();

@@ -68,8 +68,6 @@ public class AchievementManager : MonoBehaviour
 
         SaveAchievements();
 
-        Debug.Log($"Achievement Unlocked: {id}");
-
         showNotification.ShowText("Achievement Unlocked");
 
         // Show unlock popup
@@ -90,8 +88,6 @@ public class AchievementManager : MonoBehaviour
         string json = JsonUtility.ToJson(data, true);
 
         File.WriteAllText(filePath, json);
-
-        Debug.Log("Saved to: " + filePath);
     }
 
     public List<AchievementData> LoadAchievements()
@@ -127,8 +123,6 @@ public class AchievementManager : MonoBehaviour
 
         string json = JsonUtility.ToJson(saveData, true);
         File.WriteAllText(filePath, json);
-
-        Debug.Log("Initiated achievements: " + filePath);
 
         achievementDatas = newData;
 

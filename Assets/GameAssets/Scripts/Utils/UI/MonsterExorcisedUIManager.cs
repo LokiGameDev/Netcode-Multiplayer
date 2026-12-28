@@ -4,7 +4,7 @@ using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class MonsterExorcisedUIManager : MonoBehaviour
+public class MonsterExorcisedUIManager : NetworkBehaviour
 {
     [SerializeField] private MonsterManager monsterManager;
     [SerializeField] private Transform monsterBarContainer;
@@ -20,23 +20,10 @@ public class MonsterExorcisedUIManager : MonoBehaviour
     private int totalMonsterCount = 0;
     private int exorcisedMonsterCount = 0;
 
-    private void Start()
+    public void ChangeTheUI()
     {
-        monsterManager.monsterCountNetworked.OnValueChanged += MonsterCountChanged;
-        monsterManager.monsterExorcisedNetworked.OnValueChanged += MonsterGotExorcised;
+        totalMonsterCount = monsterManager.monsterCountNetworked.Value;
 
-        ChangeTheUI();
-    }
-
-    private void MonsterCountChanged(int previousValue, int newValue)
-    {
-        totalMonsterCount = newValue;
-
-        ChangeTheUI();
-    }
-
-    private void ChangeTheUI()
-    {
         if(monsterBarContainer.childCount < totalMonsterCount)
         {
             int difference = totalMonsterCount - monsterBarContainer.childCount;
@@ -59,7 +46,7 @@ public class MonsterExorcisedUIManager : MonoBehaviour
         }
     }
 
-    private void MonsterGotExorcised(int previousValue, int newValue)
+    public void MonsterGotExorcised(int newValue)
     {
         exorcisedMonsterCount = newValue;
 

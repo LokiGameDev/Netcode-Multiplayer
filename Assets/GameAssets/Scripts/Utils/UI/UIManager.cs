@@ -18,6 +18,7 @@ public class UIManager : MonoBehaviour
     [Tooltip("Text used for temporary debug values.")]
     [SerializeField] private TMP_Text debugText;
     [SerializeField] private InGameNotification inGameNotification;
+    [SerializeField] private GameEndPanelCreator gameEndPanelCreator;
 
     [SerializeField] private Transform playerListUIContainer;
     [SerializeField] private PlayerUIListItem playerUIItem;
@@ -42,7 +43,7 @@ public class UIManager : MonoBehaviour
         {
             if(instance==null)
             {
-                Debug.Log("UIManager is null");
+                Debug.LogError("UIManager is null");
                 return null;
             }
             return instance;
@@ -140,9 +141,11 @@ public class UIManager : MonoBehaviour
                 break;
             case GameState.GameWon:
                 SetPanel(gameWonPanel);
+                gameEndPanelCreator.GameEnded(GameEndState.Won);
                 break;
             case GameState.GameLost:
                 SetPanel(gameLostPanel);
+                gameEndPanelCreator.GameEnded(GameEndState.Lost);
                 break;
             case GameState.Loading:
                 SetPanel(loadingPanel);
@@ -171,12 +174,10 @@ public class UIManager : MonoBehaviour
 
     public void FillTheCurrentPlayerList(FixedString64Bytes[] gamePlayers)
     {
-        Debug.Log("[UIMANAGER] Adding players to the list for current list");
         foreach(var player in gamePlayers)
         {
             var item = Instantiate(playerUIItem, playerListUIContainer.transform);
             item.Initialize(player.ToString(), GameStateManager.Instance.IsPlayerOwner(player.ToString()));
-            Debug.Log("[UIMANAGER] Added: " + player);
             playerItems.Add(item);
         }
     }
@@ -216,12 +217,17 @@ public class UIManager : MonoBehaviour
 
     public void NotifyMessage(string msg)
     {
-        Debug.Log("[CLIENT] Notified all clients a message");
+        Debug.Log("[UI MANAGER] Notified all clients a message");
         inGameNotification.NotifyInformation(msg);
     }
 
     public void PlayerCrippleState(bool state)
     {
         mobileControls.InteractButtonState(state);
+    }
+
+    public void PlayerDataLoader(FixedString32Bytes playerName, string skinID)
+    {
+        gameEndPanelCreator.AddPlayerSkin(playerName.ToString(), skinID);
     }
 }

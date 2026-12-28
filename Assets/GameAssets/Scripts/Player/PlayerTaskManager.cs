@@ -20,7 +20,10 @@ public class PlayerTaskManager : NetworkBehaviour
             playerTasks[playerTask1.TaskId] = playerTask1;
             taskIds.Add(playerTask1.TaskId);
         }
-        DisplayAllTasks();
+
+        UIManager.Instance?.InitiatePlayerTasksUI(playerTasks);
+        
+        //DisplayAllTasks();
     }
 
     [Rpc(SendTo.SpecifiedInParams, InvokePermission = RpcInvokePermission.Server)]
@@ -42,7 +45,6 @@ public class PlayerTaskManager : NetworkBehaviour
         {
             Debug.Log($"{task.TaskId}:{task.Type}");
         }
-        UIManager.Instance?.InitiatePlayerTasksUI(playerTasks);
     }
 
     /// <summary>Marks a task complete in the game UI.</summary>

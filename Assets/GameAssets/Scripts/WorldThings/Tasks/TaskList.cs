@@ -21,8 +21,6 @@ public class TaskList : MonoBehaviour
                 FindObjectsInactive.Include,
                 FindObjectsSortMode.None)
             .OfType<ITask>().ToList();
-
-        Debug.Log("List of Tasks:" + listOfAllAvailableTasks.Count);
     }
 
     /// <summary>Returns a map of assigned task IDs to task instances.</summary>
@@ -36,10 +34,8 @@ public class TaskList : MonoBehaviour
             if(task.isAssigned.Value)
             {
                 assignedTasks[task.TaskId.Value] = task;
-                Debug.Log($"In List {task.TaskId.Value} : {task.taskType}");
             }
         }
-        Debug.Log("Assigned Tasks:" + assignedTasks.Count);
         return assignedTasks;
     }
 

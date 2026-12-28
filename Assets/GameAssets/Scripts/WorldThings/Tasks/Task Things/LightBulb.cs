@@ -57,7 +57,6 @@ public class LightBulb : NetworkBehaviour, ITask
     /// <summary>Marks the light-bulb task complete.</summary>
     public void CompleteTask()
     {
-        Debug.Log("Completed task");
         isCompleted.Value = true;
         OnCompletionEvent?.Invoke();
     }
@@ -71,8 +70,6 @@ public class LightBulb : NetworkBehaviour, ITask
     /// <summary>Starts the light-bulb task UI when incomplete.</summary>
     public void Interact()
     {
-        Debug.Log("Interacted");
-
         if(isCompleted.Value) return;
 
         if(coroutine!=null) StopCoroutine(coroutine);

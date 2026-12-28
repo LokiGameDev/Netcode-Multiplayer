@@ -55,7 +55,6 @@ public class Chair : NetworkBehaviour, ITask
     /// <summary>Marks the chair task complete.</summary>
     public void CompleteTask()
     {
-        Debug.Log("Completed task");
         isCompleted.Value = true;
         OnCompletionEvent?.Invoke();
     }
@@ -69,8 +68,6 @@ public class Chair : NetworkBehaviour, ITask
     /// <summary>Starts the chair task UI when the task is incomplete.</summary>
     public void Interact()
     {
-        Debug.Log("Interacted");
-
         if(isCompleted.Value) return;
         
         UIManager.Instance.InitiateTask(TaskId.Value, taskType);

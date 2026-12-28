@@ -19,7 +19,6 @@ public class InterstitialAds : MonoBehaviour, IUnityAdsLoadListener, IUnityAdsSh
     public void LoadInterstitialAd()
     {
         Advertisement.Load(adUnitID, this);
-        Debug.Log("Loading interstitial ads");
     }
 
     public void ShowInterstitialAd()
@@ -32,12 +31,12 @@ public class InterstitialAds : MonoBehaviour, IUnityAdsLoadListener, IUnityAdsSh
 
     public void OnUnityAdsAdLoaded(string placementId)
     {
-        Debug.Log("Ads loaded successfully");
+        Debug.Log("[AD SYSTEM] Ads loaded successfully");
     }
 
     public void OnUnityAdsFailedToLoad(string placementId, UnityAdsLoadError error, string message)
     {
-        Debug.Log("Ads loading failed");
+        Debug.Log("[AD SYSTEM] Ads loading failed");
     }
 
     public void OnUnityAdsShowClick(string placementId)
@@ -47,7 +46,7 @@ public class InterstitialAds : MonoBehaviour, IUnityAdsLoadListener, IUnityAdsSh
 
     public void OnUnityAdsShowComplete(string placementId, UnityAdsShowCompletionState showCompletionState)
     {
-        Debug.Log("Ads shown successfully");
+        // To do : What to do with the shown ads
     }
 
     public void OnUnityAdsShowFailure(string placementId, UnityAdsShowError error, string message)

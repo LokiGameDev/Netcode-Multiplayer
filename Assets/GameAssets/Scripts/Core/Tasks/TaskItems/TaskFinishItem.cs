@@ -10,7 +10,7 @@ public class TaskFinishItem : MonoBehaviour, ITaskFinishItem
 
     private void OnEnable()
     {
-        itemNameText.text = itemName;
+        if(itemNameText!=null) itemNameText.text = itemName;
     } 
 
     public void ItemTaken()

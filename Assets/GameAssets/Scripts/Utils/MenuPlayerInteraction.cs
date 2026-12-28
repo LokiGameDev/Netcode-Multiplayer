@@ -18,8 +18,6 @@ public class MenuPlayerInteraction : MonoBehaviour
     /// <summary>Initializes the preview player and its input callbacks.</summary>
     public void Initialize()
     {
-        Debug.Log("Menu player intiated");
-
         if(playerAnimator==null) playerAnimator = GetComponentInChildren<Animator>();
 
         if(playerObject==null) playerObject = transform.GetChild(0).gameObject;

@@ -82,8 +82,6 @@ public class FriendsManager : MonoBehaviour
         
         //playerIDText.text = AuthenticationService.Instance.PlayerId;
 
-        Debug.Log("ID : " + AuthenticationService.Instance.PlayerId + ", Name : " + AuthenticationService.Instance.PlayerName);
-
         noFriendsObject.SetActive(true);
         noFriendsRequestObject.SetActive(true);
         DeleteFriendConfirmationPanel.SetActive(false);
@@ -114,8 +112,6 @@ public class FriendsManager : MonoBehaviour
         {
             var friends = FriendsService.Instance.Friends;
 
-            Debug.Log($"Friends count: {friends.Count}");
-
             noFriendsObject.SetActive(friends.Count==0);
 
             CurrentlyNotFriends.Clear();
@@ -134,7 +130,7 @@ public class FriendsManager : MonoBehaviour
             {
                 if(friendsList.Contains(frnd)) continue;
 
-                Debug.Log("Adding " + frnd.Member.Profile.Name + " to the friends list.");
+                Debug.Log("[FRIENDS MANAGER] Adding " + frnd.Member.Profile.Name + " to the friends list.");
 
                 friendsList.Add(frnd);
                 var friend = Instantiate(friendItemPrefab, friendsListParent);
@@ -157,7 +153,7 @@ public class FriendsManager : MonoBehaviour
         {
             var requests = FriendsService.Instance.IncomingFriendRequests;
 
-            Debug.Log($"Incoming requests: {requests.Count}");
+            Debug.Log($"[FRIENDS MANAGER] Incoming requests: {requests.Count}");
 
             noFriendsRequestObject.SetActive(requests.Count==0);
 

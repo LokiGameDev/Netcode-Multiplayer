@@ -61,8 +61,6 @@ public class SkinManager : MonoBehaviour
     /// <summary>Changes the demo player to the requested skin.</summary>
     private void ChangeSkin(string id)
     {
-        Debug.Log($"Trying to equip: {id}");
-
         if(PlayerPrefs.GetString(PlayerSkinID) == id) return;
 
         demoPlayer.SetActive(false);
@@ -88,8 +86,6 @@ public class SkinManager : MonoBehaviour
         skinMenuManager.CurrentEquippedSkin(id);
 
         skinEquippedEvent?.Invoke();
-
-        Debug.Log($"Equipped: {id}");
     }
 
     /// <summary>Equips a skin when it is not already active.</summary>

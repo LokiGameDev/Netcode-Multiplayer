@@ -107,7 +107,6 @@ public class TaskMarker : MonoBehaviour
             directionArrow.gameObject.SetActive(false);
             return;
         }
-        Debug.Log($"Setting current target: {currentTarget.name}");
         target = currentTarget;
     }
 }

@@ -96,7 +96,6 @@ public class TaskItem : MonoBehaviour
     /// <param name="state">True to select the task.</param>
     public void SetCurrentTask(bool state)
     {
-        Debug.Log("I am clicked");
         if(isCompleted) return;
 
         if(state) uITaskManager.CurrentTask(taskId);

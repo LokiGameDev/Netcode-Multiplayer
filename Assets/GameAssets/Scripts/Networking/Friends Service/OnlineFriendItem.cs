@@ -39,15 +39,12 @@ public class OnlineFriendItem : MonoBehaviour
             isInviteSent = true;
             inviteButton.interactable = false;
             manager.SendInvite(relationship);
-            Debug.Log("Sent Invitation from button");
         }
     }
 
     /// <summary>Checks whether the friend is already in the current lobby.</summary>
     public async void CheckForPlayerPresence()
     {
-        Debug.Log("Checked");
-
         if(isChecking) return;
 
         isChecking = true;

@@ -43,6 +43,8 @@ public class PlayerManager : NetworkBehaviour
 
     public NetworkVariable<FixedString32Bytes> PlayerName = new();
 
+    private string skinID;
+
     /// <summary>Loads the owner's profile data and subscribes to name changes.</summary>
     public override void OnNetworkSpawn()
     {
@@ -59,6 +61,7 @@ public class PlayerManager : NetworkBehaviour
             UserData data = HostSingleton.Instance.GameManager.NetworkServer.GetUserDataByClientId(OwnerClientId);
             PlayerName.Value = data.userName;
             playerNameText.text = PlayerName.Value.ToString();
+            skinID = data.skinID;
             playerSkinManager.Initialize(data.skinID);
         }
 
@@ -77,6 +80,13 @@ public class PlayerManager : NetworkBehaviour
         playerNameText.gameObject.SetActive(IsAlive.Value);
         playerReviver.InteractStateChange(!IsAlive.Value);
         footCircleEffect.GetComponent<Image>().color = IsOwner ? ownerFootColor : otherFootColor;
+
+        if(IsServer)
+        {
+            Debug.Log($"[SERVER] Sending details for end panel {PlayerName.Value},{skinID}");
+
+            GameStateManager.Instance.SendPlayerDataToEveryoneRpc(PlayerName.Value, skinID);
+        }
     }
 
     [Rpc(SendTo.SpecifiedInParams)]
@@ -84,7 +94,6 @@ public class PlayerManager : NetworkBehaviour
     {
         if(!IsAlive.Value) return;
 
-        Debug.Log("[Cleint] Player got killed");
         StartCoroutine(CameraAttackShakeEffect());
         playerNameText.gameObject.SetActive(false);
         IsAlive.Value = false;
@@ -98,14 +107,9 @@ public class PlayerManager : NetworkBehaviour
     {
         if(IsCrippled.Value) return;
 
-        Debug.Log("[Cleint] Player got crippled");
-
         IsCrippled.Value = true;
 
         StartCoroutine(CameraAttackShakeEffect());
-
-        // To-Do : Write the cripple function for player
-        playerInteractor.PlayerInteractingState(false);
 
         UIManager.Instance.PlayerCrippleState(true);
     }
@@ -117,20 +121,13 @@ public class PlayerManager : NetworkBehaviour
 
         IsCrippled.Value = false;
 
-        // To-Do : Write the cripple function for player
-        playerInteractor.PlayerInteractingState(true);
-
         UIManager.Instance.PlayerCrippleState(false);
     }
 
     [Rpc(SendTo.SpecifiedInParams)]
     public void PlayerGotRevivedRpc(RpcParams rpcParams = default)
     {
-        Debug.Log("[Cleint] Player received revive call");
-        
         if(IsAlive.Value) return;
-
-        Debug.Log("[Cleint] Player got revived");
 
         playerNameText.gameObject.SetActive(true);
         IsAlive.Value = true;
@@ -162,7 +159,6 @@ public class PlayerManager : NetworkBehaviour
 
     public void PlayerGotRevived()
     {
-        Debug.Log("[Client] Player got revivied");
         GameStateManager.Instance.PlayerGotRevivedRpc(GetComponent<NetworkObject>().OwnerClientId);
     }
 

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Cinemachine;
 using Unity.Collections;
 using Unity.Netcode;
 using UnityEngine;
@@ -47,13 +48,7 @@ public class GameStateManager : NetworkBehaviour
         NetworkVariableWritePermission.Server
     );
 
-    NetworkVariable<int> currentNonCrippledPlayers = new NetworkVariable<int>(
-        0,
-        NetworkVariableReadPermission.Everyone,
-        NetworkVariableWritePermission.Server
-    );
-
-    NetworkVariable<GameState> currentGameState = new NetworkVariable<GameState>(
+    public NetworkVariable<GameState> currentGameState = new NetworkVariable<GameState>(
         GameState.None,
         NetworkVariableReadPermission.Everyone,
         NetworkVariableWritePermission.Server
@@ -67,6 +62,8 @@ public class GameStateManager : NetworkBehaviour
         );
 
     [SerializeField] private SpectateCamera spectateCamera;
+    [SerializeField] private CinemachineBrain mainCameraBrain;
+    [SerializeField] private MonsterExorcisedUIManager monsterExorcisedUIManager;
 
     private Dictionary<ulong, string> InGamePlayersList = new();
 
@@ -85,7 +82,6 @@ public class GameStateManager : NetworkBehaviour
         
         playerCount.Value += 1;
         currentAlivePlayers.Value += 1;
-        currentNonCrippledPlayers.Value += 1;
         maxPlayerCount.Value = HostSingleton.Instance.GameManager.currentLobby.MaxPlayers;
         PlayerJoined(HostSingleton.Instance.GameManager.NetworkServer.GetUserDataByClientId(OwnerClientId).userName);
         currentGameState.Value = GameState.WaitingForPlayers;
@@ -105,14 +101,6 @@ public class GameStateManager : NetworkBehaviour
     {
         OnGameStateChanged(currentGameState.Value, currentGameState.Value);
 
-        foreach (var prefab in NetworkManager.Singleton.NetworkConfig.Prefabs.Prefabs)
-        {
-            Debug.Log(
-                $"Registered NetworkPrefab: {prefab.Prefab.name} | " +
-                $"Hash: {prefab.SourcePrefabGlobalObjectIdHash}"
-            );
-        }
-
         if(!IsServer) return;
 
         foreach(var client in NetworkManager.Singleton.ConnectedClientsIds)
@@ -128,7 +116,6 @@ public class GameStateManager : NetworkBehaviour
     {
         playerCount.Value += 1;
         currentAlivePlayers.Value += 1;
-        currentNonCrippledPlayers.Value += 1;
         UserData user = HostSingleton.Instance.GameManager.NetworkServer.GetUserDataByClientId(obj);
         InGamePlayersList[obj] = user.userName;
         PlayerJoined(user.userName);
@@ -143,8 +130,6 @@ public class GameStateManager : NetworkBehaviour
         InGamePlayersList.Remove(obj);
         playerCount.Value -= 1;
         currentAlivePlayers.Value -= 1;
-        currentNonCrippledPlayers.Value -= 1;
-        Debug.Log($"[GAME STATE MANAGER] Plyers: {playerCount.Value}, Alive: {currentAlivePlayers.Value}");
     }
 
     [Rpc(SendTo.Everyone)]
@@ -156,8 +141,6 @@ public class GameStateManager : NetworkBehaviour
     /// <summary>Updates the UI when the networked game state changes.</summary>
     private void OnGameStateChanged(GameState previous, GameState current)
     {
-        Debug.Log($"Game State: {previous} -> {current}");
-
         switch (current)
         {
             case GameState.WaitingForPlayers:
@@ -165,6 +148,7 @@ public class GameStateManager : NetworkBehaviour
                 break;
 
             case GameState.Playing:
+                monsterExorcisedUIManager.ChangeTheUI();
                 StartGame();
                 break;
 
@@ -200,6 +184,12 @@ public class GameStateManager : NetworkBehaviour
     {
         UIManager.Instance.ShowCurrentPanel(GameState.GameWon);
 
+        mainCameraBrain.DefaultBlend =
+            new CinemachineBlendDefinition(
+                CinemachineBlendDefinition.Styles.Cut,
+                0f
+            );
+
         AchievementManager.Instance.Unlock("FIRST_WIN");
     }
 
@@ -207,6 +197,12 @@ public class GameStateManager : NetworkBehaviour
     private void ShowGameLostUI()
     {
         UIManager.Instance.ShowCurrentPanel(GameState.GameLost);
+
+        mainCameraBrain.DefaultBlend =
+            new CinemachineBlendDefinition(
+                CinemachineBlendDefinition.Styles.Cut,
+                0f
+            );
 
         AchievementManager.Instance.Unlock("FIRST_LOSE");
     }
@@ -320,7 +316,6 @@ public class GameStateManager : NetworkBehaviour
     [Rpc(SendTo.Everyone)]
     private void NotifyEveryoneRpc(string msg)
     {
-        Debug.Log("[SERVER] Notified all clients a message");
         UIManager.Instance.NotifyMessage(msg);
     }
 
@@ -333,7 +328,6 @@ public class GameStateManager : NetworkBehaviour
 
     public void PlayerLeft(string name)
     {
-        Debug.Log($"[GAME STATE MANAGER]: Removing player {name}");
         PlayerWentOfflineRpc(name);
         playerWaitingList.Remove(name);
     }
@@ -349,11 +343,6 @@ public class GameStateManager : NetworkBehaviour
     }
 
     private void GameOverByPlayersDeath()
-    {
-        GameFinished(GameState.GameLost);
-    }
-
-    private void GameOverByAllPlayersCrippled()
     {
         GameFinished(GameState.GameLost);
     }
@@ -396,8 +385,6 @@ public class GameStateManager : NetworkBehaviour
         if(currentAlivePlayers.Value <= 0) GameOverByPlayersDeath();
 
         SendPlayerStateToAllClientsRpc(player.PlayerName.Value.ToString(), false, player.IsCrippled.Value);
-        
-        Debug.Log($"[SERVER] Player got attacked: {player.PlayerName.Value}");
     }
 
     [Rpc(SendTo.Server)]
@@ -409,13 +396,7 @@ public class GameStateManager : NetworkBehaviour
 
         player.PlayerGotCrippledRpc(RpcTarget.Single(clientID, RpcTargetUse.Temp));
 
-        currentNonCrippledPlayers.Value -= 1;
-
-        // if(currentNonCrippledPlayers.Value <= 0) GameOverByAllPlayersCrippled();
-
         SendPlayerStateToAllClientsRpc(player.PlayerName.Value.ToString(), player.IsAlive.Value, true);
-        
-        Debug.Log($"[SERVER] Player got crippled: {player.PlayerName.Value}, Total non crippled: {currentNonCrippledPlayers.Value}");
     }
 
     [Rpc(SendTo.Server)]
@@ -427,11 +408,7 @@ public class GameStateManager : NetworkBehaviour
 
         player.PlayerGotCrippleCureRpc(RpcTarget.Single(clientID, RpcTargetUse.Temp));
 
-        currentNonCrippledPlayers.Value += 1;
-
         SendPlayerStateToAllClientsRpc(player.PlayerName.Value.ToString(), player.IsAlive.Value, false);
-        
-        Debug.Log($"[SERVER] Player got cured from cripple: {player.PlayerName.Value}, Total non crippled: {currentNonCrippledPlayers.Value}");
     }
 
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
@@ -451,8 +428,6 @@ public class GameStateManager : NetworkBehaviour
         currentAlivePlayers.Value += 1;
         
         SendPlayerStateToAllClientsRpc(player.PlayerName.Value.ToString(), true, player.IsCrippled.Value);
-
-        Debug.Log($"[SERVER] Player got revived: {player.PlayerName.Value}");
     }
 
     [Rpc(SendTo.Everyone)]
@@ -473,6 +448,16 @@ public class GameStateManager : NetworkBehaviour
         AudioManager.Instance.Play(id, position);
     }
 
+    [Rpc(SendTo.Everyone)]
+    public void SendPlayerDataToEveryoneRpc(FixedString32Bytes playerName, string skingID)
+    {
+        UIManager.Instance.PlayerDataLoader(playerName, skingID);
+    }
+
+    public void MonsterExorcised(int value)
+    {
+        monsterExorcisedUIManager.MonsterGotExorcised(value);
+    }
 }
 
 /// <summary>States displayed during a multiplayer match.</summary>

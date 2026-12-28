@@ -10,7 +10,6 @@ public class DebrisItem : MonoBehaviour
     {
         if (IsInside(TaskFinishItem, rectTransform))
         {
-            Debug.Log("I am inside: " + GetComponent<ITaskFinishItem>().itemName);
             TaskFinishItem.GetComponent<ITaskFinisher>().ItemIsInside(GetComponent<ITaskFinishItem>());
         }
     }

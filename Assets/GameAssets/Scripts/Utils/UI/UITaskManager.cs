@@ -54,8 +54,6 @@ public class UITaskManager : NetworkBehaviour
     /// <param name="taskID">Task identifier to complete.</param>
     public void CompleteTask(int taskID)
     {
-        Debug.Log($"{taskID} Completion intiated");
-
         if(!currentPlayerTasks.ContainsKey(taskID)) return;
 
         if(!currentPlayerTasks[taskID].Completed && currentTaskId == taskID)
@@ -73,8 +71,6 @@ public class UITaskManager : NetworkBehaviour
     /// <param name="count">Total number of tasks.</param>
     public void GameTotalTasks(int count)
     {
-        Debug.Log("Game total tasks: " + count);
-
         int difference = count - taskCompletionContainer.childCount;
 
         if(difference < 0)
@@ -83,7 +79,6 @@ public class UITaskManager : NetworkBehaviour
             {
                 var obj = taskBars[0];
                 taskBars.RemoveAt(0);
-                Debug.Log($"Deleting task bar {obj.name}");
                 Destroy(obj);
             }
         }
@@ -103,8 +98,6 @@ public class UITaskManager : NetworkBehaviour
     /// <param name="count">Number of completed tasks.</param>
     public void CompletedTaskCount(int count)
     {
-        Debug.Log($"Comparing task bars: {taskBars.Count} : {taskCompletionContainer.childCount}");
-
         for(int i = 0; i < Math.Min(taskBars.Count, taskCompletionContainer.childCount); i++)
         {
             if(i<count) taskBars[i].GetComponent<Image>().color = completedColor;
@@ -122,7 +115,6 @@ public class UITaskManager : NetworkBehaviour
         }
 
         ITask target = TaskManager.Instance.GetTaskObjectLocation(id);
-        Debug.Log(target.GetInteractionPoint());
         if(target==null) return;
         taskMarker.SetCurrentTarget(target.GetInteractionPoint());
     }

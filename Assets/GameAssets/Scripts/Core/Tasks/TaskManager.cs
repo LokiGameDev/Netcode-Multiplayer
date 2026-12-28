@@ -12,6 +12,8 @@ public class TaskManager : NetworkBehaviour
 
     [Tooltip("Effect prefab played when a task is completed.")]
     [SerializeField] private GameObject taskCompletionEffectPrefab;
+    [SerializeField] private int minimumNumberOfPlayerTasks = 3;
+    [SerializeField] private int maximumNumberOfPlayerTasks = 5;
 
     private TaskCompletionEffect taskCompletionEffect;
 
@@ -72,6 +74,12 @@ public class TaskManager : NetworkBehaviour
         RegisterTaskObjects();
     }
 
+    private void OnValidate()
+    {
+        maximumNumberOfPlayerTasks = Mathf.Max(maximumNumberOfPlayerTasks, minimumNumberOfPlayerTasks);
+    }
+
+
     /// <summary>Registers host callbacks and discovers world tasks.</summary>
     public override void OnNetworkSpawn()
     {
@@ -106,12 +114,6 @@ public class TaskManager : NetworkBehaviour
                 availableTasks[task.taskType] = new List<ITask>();
 
             availableTasks[task.taskType].Add(task);
-        }
-
-        Debug.Log("Tasks Found:");
-        foreach(var pair in availableTasks)
-        {
-            Debug.Log($"{pair.Key} : {pair.Value.Count}");
         }
 
         // Host already exists
@@ -167,12 +169,8 @@ public class TaskManager : NetworkBehaviour
 
         Vector3 position = assignedTasksObjects[taskId].GetInteractionPoint().position;
 
-        Debug.Log($"[TASK MANAGER] Player {playerId} completed task {taskId}");
-
         if(!completedTasksPlayerWise.ContainsKey(playerId)) completedTasksPlayerWise.Add(playerId, 1);
         else completedTasksPlayerWise[playerId] += 1;
-
-        Debug.Log($"[TASK MANAGER] Added 1 completion to player {playerId}, Total completion: {completedTasksPlayerWise[playerId]}");
 
         completedTaskCount.Value++;
 
@@ -245,8 +243,7 @@ public class TaskManager : NetworkBehaviour
     /// <summary>Sends the assigned task list to a client.</summary>
     private void SendTasksToPlayer(ulong playerId)
     {
-        if (!NetworkManager.Singleton.ConnectedClients.TryGetValue(
-        playerId, out Unity.Netcode.NetworkClient client))
+        if (!NetworkManager.Singleton.ConnectedClients.TryGetValue(playerId, out Unity.Netcode.NetworkClient client))
         return;
 
         PlayerTaskManager player =
@@ -263,9 +260,7 @@ public class TaskManager : NetworkBehaviour
     {
         isAssigning.Value = true;
 
-        int numberOfTasks = Random.Range(3,5);
-
-        Debug.Log($"For {playerId} Tasks are:");
+        int numberOfTasks = Random.Range(minimumNumberOfPlayerTasks, maximumNumberOfPlayerTasks);
 
         List<PlayerTask> tasks = new List<PlayerTask>();
 
@@ -303,14 +298,6 @@ public class TaskManager : NetworkBehaviour
 
         assignedTasks[playerId] = tasks;
 
-        Debug.Log($"Assigned {tasks.Count} tasks to player {playerId}");
-
-        foreach (var task in tasks)
-        {
-            Debug.Log(
-                $"Player {playerId}: {task.Type} (ID {task.TaskId})");
-        }
-
         SendTasksToPlayer(playerId);
 
         if(!completedTasksPlayerWise.ContainsKey(playerId)) completedTasksPlayerWise.Add(playerId, 0);
@@ -320,19 +307,13 @@ public class TaskManager : NetworkBehaviour
 
     public void RemovePlayerTasks(ulong playerId)
     {
-        Debug.Log("[TASK MANAGER] Removing player tasks");
-
         int playerCompletedTaskCount = completedTasksPlayerWise[playerId];
 
         completedTasksPlayerWise.Remove(playerId);
 
-        Debug.Log($"[TASK MANAGER] Removing {playerCompletedTaskCount} completed tasks");
-
         completedTaskCount.Value -= playerCompletedTaskCount;
 
         currentTaskCount.Value -= assignedTasks[playerId].Count();
-
-        Debug.Log("[TASK MANAGER] Current total tasks: " + currentTaskCount.Value);
 
         assignedTasks.Remove(playerId);
     }

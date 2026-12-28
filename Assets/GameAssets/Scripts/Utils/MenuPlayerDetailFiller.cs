@@ -38,7 +38,7 @@ public class MenuPlayerDetailFiller : MonoBehaviour
     /// <summary>Unsubscribes from gem balance changes.</summary>
     private void OnDisable()
     {
-        GameManager.Instance.PlayerGemsAmountChanged.RemoveListener(PlayerGemsChanged);
+        if(GameManager.Instance != null) GameManager.Instance.PlayerGemsAmountChanged.RemoveListener(PlayerGemsChanged);
     }
 
     /// <summary>Refreshes the displayed gem balance.</summary>

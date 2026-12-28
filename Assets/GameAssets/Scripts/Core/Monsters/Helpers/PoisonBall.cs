@@ -1,6 +1,7 @@
+using Unity.Netcode;
 using UnityEngine;
 
-public class PoisonBall : MonoBehaviour
+public class PoisonBall : NetworkBehaviour
 {
     [SerializeField] private GameObject UISprites;
     [SerializeField] private GameObject hitEffects;
@@ -14,7 +15,7 @@ public class PoisonBall : MonoBehaviour
     private void Start()
     {
         hitEffects.SetActive(false);
-        Destroy(gameObject, 4);
+        if(IsHost) Destroy(gameObject, 4);
     }
     private void Update()
     {
@@ -31,17 +32,15 @@ public class PoisonBall : MonoBehaviour
         {
             if(monster!=null) monster.AttackedPlayer(collider.gameObject);
             AudioManager.Instance.Play(AudioID.PoisonBallHit);
-            Debug.Log("Hit Player");
         }
         else
         {
             AudioManager.Instance.Play(AudioID.PoisonBallImpact);
-            Debug.Log("Hit Something");
         }
         
         isAttacked = true;
         UISprites.SetActive(false);
         hitEffects.SetActive(true);
-        Destroy(gameObject,1);
+        if(IsHost) Destroy(gameObject,1);
     }
 }

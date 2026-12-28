@@ -90,13 +90,9 @@ public class WaitingPanel : NetworkBehaviour
     {
         var names = GameStateManager.Instance.playerWaitingList;
 
-        Debug.Log("[WAITING LIST] Player Count: " + names.Count);
-
         foreach(var name in names)
         {
             string playerName = name.ToString();
-
-            Debug.Log("[WAITING LIST] Checking " + playerName);
 
             if(playerWaitingList.Contains(playerName)) continue;
 
@@ -106,25 +102,8 @@ public class WaitingPanel : NetworkBehaviour
 
             playerWaitingItems[playerName] = item;
 
-            Debug.Log("[WAITING LIST] Adding: " + name +" to the list");
-
             item.GetComponent<PlayerWaitingItem>().SetPlayerName(playerName);
         }
-
-        // foreach(var kvp in playerWaitingItems)
-        // {
-        //     if(!names.Contains(kvp.Key))
-        //     {
-        //         if (playerWaitingItems.TryGetValue(kvp.Key, out GameObject obj))
-        //         {
-        //             Destroy(obj);
-        //             playerWaitingList.Remove(kvp.Key);
-        //             playerWaitingItems.Remove(kvp.Key);
-
-        //             Debug.Log("[WAITING LIST] Removing: " + kvp.Key +" from the list");
-        //         }
-        //     }
-        // }
 
         foreach (var kvp in playerWaitingItems.ToList())
         {

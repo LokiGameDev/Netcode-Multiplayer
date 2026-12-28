@@ -24,12 +24,12 @@ public class InitializeAds : MonoBehaviour, IUnityAdsInitializationListener
 
     public void OnInitializationComplete()
     {
-        Debug.Log("Initialized ADs successfully");
+        Debug.Log("[AD SYSTEM] Initialized ADs successfully");
     }
 
     public void OnInitializationFailed(UnityAdsInitializationError error, string message)
     {
-        Debug.Log("Initialization of ADs failed");
+        Debug.Log("[AD SYSTEM] Initialization of ADs failed");
     }
 
 }

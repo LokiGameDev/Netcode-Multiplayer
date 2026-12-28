@@ -48,7 +48,6 @@ public class HostGameManager : IDisposable
         try
         {
             joinCode = await RelayService.Instance.GetJoinCodeAsync(allocation.AllocationId);
-            Debug.Log($"[HOST] Join Code: {joinCode}");
         }
         catch(Exception e)
         {
@@ -90,8 +89,6 @@ public class HostGameManager : IDisposable
             Lobby lobby = await LobbyService.Instance.CreateLobbyAsync(lobbyName+"'s Lobby", MaxConnections, lobbyOptions);
             
             currentLobby = lobby;
-
-            Debug.Log($"[HOST] {lobby.IsPrivate}");
 
             lobbyId = lobby.Id;
 
@@ -169,8 +166,6 @@ public class HostGameManager : IDisposable
                 currentLobby.Id,
                 options
             );
-
-            Debug.Log("[HOST] Lobby locked!");
         }
         catch (LobbyServiceException e)
         {

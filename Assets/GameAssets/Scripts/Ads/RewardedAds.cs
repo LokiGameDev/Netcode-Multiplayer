@@ -37,13 +37,12 @@ public class RewardedAds : MonoBehaviour, IUnityAdsLoadListener, IUnityAdsShowLi
 
     public void OnUnityAdsAdLoaded(string placementId)
     {
-        Debug.Log("[REWARD AD] Ads loaded successfully");
         isLoaded = true;
     }
 
     public void OnUnityAdsFailedToLoad(string placementId, UnityAdsLoadError error, string message)
     {
-        Debug.Log("[REWARD AD] Ads loading failed");
+        Debug.Log("[AD SYSTEM] Reward Ads loading failed");
     }
 
     public void OnUnityAdsShowClick(string placementId)
@@ -53,8 +52,6 @@ public class RewardedAds : MonoBehaviour, IUnityAdsLoadListener, IUnityAdsShowLi
 
     public void OnUnityAdsShowComplete(string placementId, UnityAdsShowCompletionState showCompletionState)
     {
-        Debug.Log("[REWARD AD] Ad fully completed");
-
         if((placementId == adUnitID) && showCompletionState.Equals(UnityAdsShowCompletionState.COMPLETED))
         {
             GameManager.Instance?.RewardedAdCompleted();
@@ -68,6 +65,6 @@ public class RewardedAds : MonoBehaviour, IUnityAdsLoadListener, IUnityAdsShowLi
 
     public void OnUnityAdsShowStart(string placementId)
     {
-        Debug.Log("[REWARD AD] Ads started playing");
+        
     }
 }

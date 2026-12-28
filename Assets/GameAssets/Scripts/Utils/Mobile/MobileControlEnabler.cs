@@ -1,6 +1,8 @@
 using System;
 using System.IO;
+using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 
 /// <summary>Shows mobile controls only on mobile platforms.</summary>
@@ -34,6 +36,8 @@ public class MobileControlEnabler : MonoBehaviour
 
     private void Start()
     {
+        GameStateManager.Instance.currentGameState.OnValueChanged += GameStateChanged;
+
         CheckPositions();
     }
 
@@ -75,5 +79,21 @@ public class MobileControlEnabler : MonoBehaviour
         // state refers to the cripple state. True refers that player is crippled.
 
         interactTransform.gameObject.SetActive(!state);
+    }
+
+    private void GameStateChanged(GameState prev, GameState state)
+    {
+        if(state == GameState.GameWon)
+        {
+            mobileControls.SetActive(false);
+        }
+        else if (state == GameState.GameLost)
+        {
+            mobileControls.SetActive(false);
+        }
+        else
+        {
+            mobileControls.SetActive(true);
+        }
     }
 }
