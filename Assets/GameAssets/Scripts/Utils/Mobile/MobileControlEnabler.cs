@@ -91,9 +91,5 @@ public class MobileControlEnabler : MonoBehaviour
         {
             mobileControls.SetActive(false);
         }
-        else
-        {
-            mobileControls.SetActive(true);
-        }
     }
 }

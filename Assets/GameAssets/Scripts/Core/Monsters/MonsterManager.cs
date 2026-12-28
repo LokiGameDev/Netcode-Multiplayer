@@ -89,8 +89,6 @@ public class MonsterManager : NetworkBehaviour
 
         monsterExorcisedNetworked.Value += 1;
 
-        GameStateManager.Instance.MonsterExorcised(monsterExorcisedNetworked.Value);
-
         if(monsterExorcisedNetworked.Value >= monsterCountNetworked.Value)
         {
             AllMonsterExorcised = true;

@@ -20,6 +20,16 @@ public class MonsterExorcisedUIManager : NetworkBehaviour
     private int totalMonsterCount = 0;
     private int exorcisedMonsterCount = 0;
 
+    private void OnEnable()
+    {
+        monsterManager.monsterExorcisedNetworked.OnValueChanged += MonsterGotExorcised;
+    }
+
+    private void OnDisable()
+    {
+        monsterManager.monsterExorcisedNetworked.OnValueChanged -= MonsterGotExorcised;
+    }
+
     public void ChangeTheUI()
     {
         totalMonsterCount = monsterManager.monsterCountNetworked.Value;
@@ -46,7 +56,7 @@ public class MonsterExorcisedUIManager : NetworkBehaviour
         }
     }
 
-    public void MonsterGotExorcised(int newValue)
+    private void MonsterGotExorcised(int oldValue, int newValue)
     {
         exorcisedMonsterCount = newValue;
 

@@ -138,6 +138,7 @@ public class UIManager : MonoBehaviour
                 break;
             case GameState.Playing:
                 SetPanel(playingPanel);
+                gameEndPanelCreator.LoadSkins();
                 break;
             case GameState.GameWon:
                 SetPanel(gameWonPanel);
@@ -226,10 +227,5 @@ public class UIManager : MonoBehaviour
     public void PlayerCrippleState(bool state)
     {
         mobileControls.InteractButtonState(state);
-    }
-
-    public void PlayerDataLoader(FixedString32Bytes playerName, string skinID)
-    {
-        gameEndPanelCreator.AddPlayerSkin(playerName.ToString(), skinID);
     }
 }

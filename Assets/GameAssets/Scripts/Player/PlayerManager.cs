@@ -85,7 +85,7 @@ public class PlayerManager : NetworkBehaviour
         {
             Debug.Log($"[SERVER] Sending details for end panel {PlayerName.Value},{skinID}");
 
-            GameStateManager.Instance.SendPlayerDataToEveryoneRpc(PlayerName.Value, skinID);
+            GameStateManager.Instance.SendPlayerDataToEveryone(skinID);
         }
     }
 

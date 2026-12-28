@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using Unity.Collections;
+using Unity.Netcode;
 using UnityEngine;
 
 public class GameEndPanelCreator : MonoBehaviour
@@ -18,19 +20,22 @@ public class GameEndPanelCreator : MonoBehaviour
         endGameObjects.SetActive(false);
     }
 
-    public void AddPlayerSkin(string playerName, string playerSkinID)
+    public void LoadSkins()
     {
-        if(!playerSkins.ContainsKey(playerName))
+        foreach(var skinData in GameStateManager.Instance.playerSkinDatas)
         {
-            SkinData currentSkin = skinDatatbase.Get(playerSkinID);
+            if(!playerSkins.ContainsKey(skinData.Value))
+            {
+                SkinData currentSkin = skinDatatbase.Get(skinData.Value);
 
-            var skin = Instantiate(currentSkin.skinPrefab);
+                var skin = Instantiate(currentSkin.skinPrefab);
 
-            skin.GetComponent<Animator>().runtimeAnimatorController = controller;
+                skin.GetComponent<Animator>().runtimeAnimatorController = controller;
 
-            skin.SetActive(false);
+                skin.SetActive(false);
 
-            playerSkins[playerName] = skin;
+                playerSkins[skinData.Value] = skin;
+            }   
         }
     }
     

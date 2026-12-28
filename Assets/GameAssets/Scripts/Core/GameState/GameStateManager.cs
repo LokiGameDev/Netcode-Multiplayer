@@ -61,6 +61,13 @@ public class GameStateManager : NetworkBehaviour
             NetworkVariableWritePermission.Server
         );
 
+    public NetworkList<FixedString32Bytes> playerSkinDatas =
+        new NetworkList<FixedString32Bytes>(
+            null,
+            NetworkVariableReadPermission.Everyone,
+            NetworkVariableWritePermission.Server
+        );
+
     [SerializeField] private SpectateCamera spectateCamera;
     [SerializeField] private CinemachineBrain mainCameraBrain;
     [SerializeField] private MonsterExorcisedUIManager monsterExorcisedUIManager;
@@ -448,15 +455,9 @@ public class GameStateManager : NetworkBehaviour
         AudioManager.Instance.Play(id, position);
     }
 
-    [Rpc(SendTo.Everyone)]
-    public void SendPlayerDataToEveryoneRpc(FixedString32Bytes playerName, string skingID)
+    public void SendPlayerDataToEveryone(string skinID)
     {
-        UIManager.Instance.PlayerDataLoader(playerName, skingID);
-    }
-
-    public void MonsterExorcised(int value)
-    {
-        monsterExorcisedUIManager.MonsterGotExorcised(value);
+        playerSkinDatas.Add(skinID);
     }
 }
 
