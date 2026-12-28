@@ -141,10 +141,12 @@ public class UIManager : MonoBehaviour
                 break;
             case GameState.GameWon:
                 SetPanel(gameWonPanel);
+                playerDeadControlPanel.SetActive(false);
                 gameEndPanelCreator.GameEnded(GameEndState.Won);
                 break;
             case GameState.GameLost:
                 SetPanel(gameLostPanel);
+                playerDeadControlPanel.SetActive(false);
                 gameEndPanelCreator.GameEnded(GameEndState.Lost);
                 break;
             case GameState.Loading:

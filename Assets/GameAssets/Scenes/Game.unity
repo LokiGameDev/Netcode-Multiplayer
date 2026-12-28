@@ -5238,7 +5238,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &204330832
 Transform:
   m_ObjectHideFlags: 0
@@ -8098,7 +8098,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 30
+  field of view: 50
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -8124,8 +8124,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 318677341}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: 500, y: -3.12, z: -30.11}
+  m_LocalRotation: {x: 0.2588191, y: 0, z: 0, w: 0.9659258}
+  m_LocalPosition: {x: 0, y: 10, z: -12}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -46902,6 +46902,7 @@ SceneRoots:
   - {fileID: 1904295071}
   - {fileID: 1851492349}
   - {fileID: 920403905}
+  - {fileID: 204330832}
   - {fileID: 506598027}
   - {fileID: 488129260}
   - {fileID: 329818938}
@@ -46910,4 +46911,3 @@ SceneRoots:
   - {fileID: 2123189347}
   - {fileID: 410567595}
   - {fileID: 305203374}
-  - {fileID: 204330832}

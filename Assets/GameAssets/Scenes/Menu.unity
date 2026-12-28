@@ -17031,6 +17031,7 @@ MonoBehaviour:
   panel: {fileID: 1058705969}
   canvasGroup: {fileID: 0}
   defaultFadeDuration: 0.5
+  fadeInAndOutDuration: 0.5
   waitBeforeStartingDuration: 0
   waitBeforeCompletionDuration: 0
   slideDuration: 0.5
@@ -17046,6 +17047,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   OnFadeCompleted:
+    m_PersistentCalls:
+      m_Calls: []
+  OnEffectCompleted:
     m_PersistentCalls:
       m_Calls: []
 --- !u!1 &1074021850
@@ -17924,6 +17928,7 @@ MonoBehaviour:
   panel: {fileID: 1100676245}
   canvasGroup: {fileID: 0}
   defaultFadeDuration: 0.5
+  fadeInAndOutDuration: 0.5
   waitBeforeStartingDuration: 0
   waitBeforeCompletionDuration: 0
   slideDuration: 0.5
@@ -17939,6 +17944,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   OnFadeCompleted:
+    m_PersistentCalls:
+      m_Calls: []
+  OnEffectCompleted:
     m_PersistentCalls:
       m_Calls: []
 --- !u!1 &1103557860
@@ -31841,9 +31849,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b7737d5330171f47bc26d2c6d34f533, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuPlayerDetailFiller
-  playerNameText:
-  - {fileID: 983532451}
-  - {fileID: 1084535438}
+  playerNameText: {fileID: 983532451}
+  playerIDText: {fileID: 755265324}
   playerGems_Text: {fileID: 1200882512}
   profilePhoto: {fileID: 144032388}
   defaultProfilePhoto: {fileID: 21300000, guid: cca904276f21edf4d95ef4b8a2fae704, type: 3}
@@ -31908,6 +31915,7 @@ MonoBehaviour:
   panel: {fileID: 1908155877}
   canvasGroup: {fileID: 0}
   defaultFadeDuration: 0.5
+  fadeInAndOutDuration: 0.5
   waitBeforeStartingDuration: 0
   waitBeforeCompletionDuration: 0
   slideDuration: 0.5
@@ -31923,6 +31931,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   OnFadeCompleted:
+    m_PersistentCalls:
+      m_Calls: []
+  OnEffectCompleted:
     m_PersistentCalls:
       m_Calls: []
 --- !u!1 &1918282997
@@ -34136,6 +34147,7 @@ MonoBehaviour:
   panel: {fileID: 2032448593}
   canvasGroup: {fileID: 0}
   defaultFadeDuration: 0.5
+  fadeInAndOutDuration: 0.5
   waitBeforeStartingDuration: 0
   waitBeforeCompletionDuration: 0
   slideDuration: 0.5
@@ -34151,6 +34163,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   OnFadeCompleted:
+    m_PersistentCalls:
+      m_Calls: []
+  OnEffectCompleted:
     m_PersistentCalls:
       m_Calls: []
 --- !u!1 &2039385496
