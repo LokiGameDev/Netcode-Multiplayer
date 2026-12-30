@@ -39,8 +39,6 @@ public class WarriorMonster : Monster
 
     private void MonsterAttacked(bool previousValue, bool newValue)
     {   
-        if(attackEffects!=null) attackEffects.SetActive(newValue);
-
         if(newValue) monsterEquipment.AttackMode();
         else monsterEquipment.NormalMode();
     }
@@ -71,14 +69,21 @@ public class WarriorMonster : Monster
 
         isAttackTirggered.Value = true;
         
-        yield return new WaitForSeconds(reloadingTime/2);
-
+        yield return new WaitForSeconds(reloadingTime/4);
+        
         attackHitBox.SetActive(true);
+        if(attackEffects!=null) attackEffects.SetActive(true);
+        
+        yield return new WaitForSeconds(reloadingTime/4);
+
         GameStateManager.Instance.PlayAudioClientRpc(AudioID.SkeletonPunch, transform.position);
 
+        if(attackEffects!=null) attackEffects.SetActive(false);
+
+        attackHitBox.SetActive(false);
+        
         yield return new WaitForSeconds(0.5f);
         isAttackTirggered.Value = false;
-        attackHitBox.SetActive(false);
 
         while (true)
         {

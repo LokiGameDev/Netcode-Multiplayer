@@ -31833,8 +31833,8 @@ MonoBehaviour:
   numberOfPlayersSlider: {fileID: 1587688211}
   lobbyTypeToggle: {fileID: 1393317127}
   lobbyCurrentNumberText: {fileID: 2063974424}
-  MINNUMBEROFPLAYERS: 4
-  MAXNUMBEROFPLAYERS: 8
+  MINNUMBEROFPLAYERS: 2
+  MAXNUMBEROFPLAYERS: 4
   MAXLOBBYNAMELENGTH: 10
   showNotification: {fileID: 2117852074}
 --- !u!114 &1895332420
@@ -31850,7 +31850,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuPlayerDetailFiller
   playerNameText: {fileID: 983532451}
-  playerIDText: {fileID: 755265324}
+  playerIDText: {fileID: 1084535438}
   playerGems_Text: {fileID: 1200882512}
   profilePhoto: {fileID: 144032388}
   defaultProfilePhoto: {fileID: 21300000, guid: cca904276f21edf4d95ef4b8a2fae704, type: 3}

@@ -16,8 +16,8 @@ using UnityEngine.SceneManagement;
 /// <summary>Creates and manages the host Relay and Lobby session.</summary>
 public class HostGameManager : IDisposable
 {
-    [Tooltip("Maximum number of players accepted by Relay.")]
-    [SerializeField] private int MaxConnections = 8;
+    // [Tooltip("Maximum number of players accepted by Relay.")]
+    // [SerializeField] private int MaxConnections = 8;
     private string joinCode;
     private string lobbyId;
     private string GameSceneName = "Game";
@@ -32,12 +32,14 @@ public class HostGameManager : IDisposable
     /// <param name="lobbySettings">Optional settings for the new lobby.</param>
     public async Task StartHostAsync(LobbySettings lobbySettings = null)
     {
-        if(lobbySettings!=null) MaxConnections = lobbySettings.NumberOfPlayers;
-        else MaxConnections = 8;
+        int maxConnections = 0;
+
+        if(lobbySettings!=null) maxConnections = lobbySettings.NumberOfPlayers;
+        else maxConnections = 8;
         
         try
         {
-            allocation = await RelayService.Instance.CreateAllocationAsync(MaxConnections);
+            allocation = await RelayService.Instance.CreateAllocationAsync(maxConnections);
         }
         catch(Exception e)
         {
@@ -86,7 +88,7 @@ public class HostGameManager : IDisposable
                 }
             };
 
-            Lobby lobby = await LobbyService.Instance.CreateLobbyAsync(lobbyName+"'s Lobby", MaxConnections, lobbyOptions);
+            Lobby lobby = await LobbyService.Instance.CreateLobbyAsync(lobbyName+"'s Lobby", maxConnections, lobbyOptions);
             
             currentLobby = lobby;
 

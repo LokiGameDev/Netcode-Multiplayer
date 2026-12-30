@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -48,9 +49,31 @@ public class MonsterManager : NetworkBehaviour
         NetworkVariableWritePermission.Server
     );
 
+    public NetworkVariable<int> maxMonsterCount = new NetworkVariable<int>(
+        0,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server
+    );
+
     [field:SerializeField] public int MonsterCount { get; private set; }
 
     [field:SerializeField] public bool AllMonsterExorcised { get; private set; } = false;
+
+    [SerializeField] private MonsterSpawnTrigger[] monsterSpawnTriggers;
+
+    public override void OnNetworkSpawn()
+    {
+        if(IsServer)
+        {
+            maxMonsterCount.Value = UnityEngine.Random.Range(4, monsterSpawnTriggers.Count());
+            Debug.Log($"[SERVER] Monster count: {maxMonsterCount.Value}");
+        }
+    }
+
+    private void Start()
+    {
+        InitializeTheSpawnPoints();
+    }
 
     public void SpawnMonster(Transform spawnPos, MonsterType monsterType)
     {
@@ -93,6 +116,14 @@ public class MonsterManager : NetworkBehaviour
         {
             AllMonsterExorcised = true;
             GameStateManager.Instance.GameFinished(GameState.GameWon);
+        }
+    }
+
+    private void InitializeTheSpawnPoints()
+    {
+        for(int i=0;i<maxMonsterCount.Value;i++)
+        {
+            monsterSpawnTriggers[i].InitializeTheSpawnPoint(true);
         }
     }
 }

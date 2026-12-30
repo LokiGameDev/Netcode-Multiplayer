@@ -17,9 +17,9 @@ public class LobbySettingsManual : MonoBehaviour
 
     [Header("Lobby Limits")]
     [Tooltip("Minimum number of players allowed.")]
-    [SerializeField] private int MINNUMBEROFPLAYERS = 2;
+    [SerializeField] private int MINNUMBEROFPLAYERS = 4;
     [Tooltip("Maximum number of players allowed.")]
-    [SerializeField] private int MAXNUMBEROFPLAYERS = 20;
+    [SerializeField] private int MAXNUMBEROFPLAYERS = 8;
     [Tooltip("Maximum lobby name length.")]
     [SerializeField] private int MAXLOBBYNAMELENGTH = 10;
 

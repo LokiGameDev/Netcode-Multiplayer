@@ -7,14 +7,18 @@ public class MonsterSpawnTrigger : MonoBehaviour
 
     private bool isSpawned = false;
 
-    private void Start()
+    private bool canSpawnMonster = false;
+
+    public void InitializeTheSpawnPoint(bool state)
     {
-        MonsterManager.Instance.MonsterCountAdd();
+        canSpawnMonster = state;
+        
+        if(canSpawnMonster) MonsterManager.Instance.MonsterCountAdd();
     }
 
     public void OnTriggerEnter(Collider collider)
     {
-        if(collider.CompareTag("Player") && !isSpawned)
+        if(collider.CompareTag("Player") && !isSpawned && canSpawnMonster)
         {
             MonsterManager.Instance.SpawnMonster(spawnPoint, monsterType);
             isSpawned = true;
