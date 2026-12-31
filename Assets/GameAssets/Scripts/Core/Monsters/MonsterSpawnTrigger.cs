@@ -4,6 +4,7 @@ public class MonsterSpawnTrigger : MonoBehaviour
 {
     [SerializeField] private MonsterType monsterType;
     [SerializeField] private Transform spawnPoint;
+    [SerializeField] private GameObject eerieEffectObject;
 
     private bool isSpawned = false;
 
@@ -13,7 +14,11 @@ public class MonsterSpawnTrigger : MonoBehaviour
     {
         canSpawnMonster = state;
         
-        if(canSpawnMonster) MonsterManager.Instance.MonsterCountAdd();
+        if(canSpawnMonster)
+        {
+            MonsterManager.Instance.MonsterCountAdd();
+            eerieEffectObject.SetActive(true);
+        }
     }
 
     public void OnTriggerEnter(Collider collider)

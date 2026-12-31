@@ -90,12 +90,12 @@ public class QualityManager : MonoBehaviour
         switch(currentGameScene)
         {
             case CurrentGameScene.Menu:
-                Application.targetFrameRate = 30;
-                currentMaxFPSSelected = 30;
-                break;
-            case CurrentGameScene.Game:
                 Application.targetFrameRate = 60;
                 currentMaxFPSSelected = 60;
+                break;
+            case CurrentGameScene.Game:
+                Application.targetFrameRate = 120;
+                currentMaxFPSSelected = 120;
                 break;
         }
     }
