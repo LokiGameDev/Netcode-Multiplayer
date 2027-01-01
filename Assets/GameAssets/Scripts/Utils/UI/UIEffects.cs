@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 using UnityEngine.Events;
+using System;
 
 /// <summary>Runs fade, slide, scale, and rotation effects on UI elements.</summary>
 public class UIEffects : MonoBehaviour
@@ -24,6 +25,12 @@ public class UIEffects : MonoBehaviour
     [SerializeField] private float waitBeforeStartingDuration = 0;
     [Tooltip("Delay after a fade completes.")]
     [SerializeField] private float waitBeforeCompletionDuration = 0;
+
+    [Header("Fade Loop Settings")]
+    [Tooltip("Fade speed")]
+    [SerializeField] private float fadeLoopSpeed = 2.5f;
+    [Tooltip("The alpha range value for the fade effect")]
+    [SerializeField] private MinMaxRange alphaFadeRange;
 
     [Header("Slide Settings")]
     [Tooltip("Duration of slide effects.")]
@@ -223,6 +230,26 @@ public class UIEffects : MonoBehaviour
         OnEffectCompleted?.Invoke();
     }
 
+    private void StartFadeLoop()
+    {
+        if (currentCoroutine != null)
+            StopCoroutine(currentCoroutine);
+
+        currentCoroutine = StartCoroutine(FadeLoop());
+    }
+
+    private IEnumerator FadeLoop()
+    {
+        while(true)
+        {
+            float alphaValue = ((Mathf.Sin(Time.time * fadeLoopSpeed) + 1) / (2/(alphaFadeRange.max - alphaFadeRange.min))) + alphaFadeRange.min;
+
+            canvasGroup.alpha = alphaValue;
+
+            yield return null;
+        }
+    }
+
     #endregion
 
     #region Slide Effects
@@ -275,6 +302,9 @@ public class UIEffects : MonoBehaviour
                 break;
             case UIEffectType.UpAndDown:
                 StartUpAndDownEffect();
+                break;
+            case UIEffectType.FadeLoop:
+                StartFadeLoop();
                 break;
         }
     }
@@ -422,7 +452,8 @@ public enum UIEffectType
     ScaleEffect,
     RotateAround,
     UpAndDown,
-    FadeInAndOut
+    FadeInAndOut,
+    FadeLoop
 }
 
 /// <summary>Events that can start a UI effect.</summary>
@@ -430,4 +461,12 @@ public enum EffectInitiateType
 {
     OnCall,
     OnEnable
+}
+
+
+[Serializable]
+public class MinMaxRange
+{
+    public float min;
+    public float max;
 }

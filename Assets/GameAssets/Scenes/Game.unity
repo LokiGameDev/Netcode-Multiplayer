@@ -17,7 +17,7 @@ RenderSettings:
   m_Fog: 1
   m_FogColor: {r: 0.047058824, g: 0.06666667, b: 0.12156863, a: 1}
   m_FogMode: 2
-  m_FogDensity: 0.04
+  m_FogDensity: 0.02
   m_LinearFogStart: 500
   m_LinearFogEnd: 1500
   m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
@@ -3159,6 +3159,8 @@ GameObject:
   - component: {fileID: 108198591}
   - component: {fileID: 108198593}
   - component: {fileID: 108198592}
+  - component: {fileID: 108198595}
+  - component: {fileID: 108198594}
   m_Layer: 5
   m_Name: DirectionMarkerImage
   m_TagString: Untagged
@@ -3223,6 +3225,60 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 108198590}
   m_CullTransparentMesh: 1
+--- !u!114 &108198594
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 108198590}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99fede2e13e897645afc80acd0a7dbf9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIEffects
+  effectInitiateType: 1
+  uIEffectType: 10
+  panel: {fileID: 108198591}
+  canvasGroup: {fileID: 108198595}
+  defaultFadeDuration: 0.5
+  fadeInAndOutDuration: 0.5
+  waitBeforeStartingDuration: 0
+  waitBeforeCompletionDuration: 0
+  fadeLoopSpeed: 2.5
+  alphaFadeRange:
+    min: 0.25
+    max: 0.75
+  slideDuration: 1
+  panelFinalPosition: {x: 0, y: 0}
+  scalingSpeed: 5
+  minIconSize: 1
+  maxIconSize: 1.25
+  rotatingSpeed: 150
+  clockwiseDirection: 1
+  upDownSpeeding: 2.5
+  offsetDividingValue: 5
+  OnFadeStarted:
+    m_PersistentCalls:
+      m_Calls: []
+  OnFadeCompleted:
+    m_PersistentCalls:
+      m_Calls: []
+  OnEffectCompleted:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!225 &108198595
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 108198590}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1001 &110189384
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10323,7 +10379,7 @@ Transform:
   m_GameObject: {fileID: 410567594}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -2, z: -45}
+  m_LocalPosition: {x: 0, y: -3.4, z: -45}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -13461,7 +13517,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 544139087}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0.626}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -13469,7 +13525,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -0.079}
   m_SizeDelta: {x: 0.15, y: 0.15}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &544139089
@@ -13530,6 +13586,10 @@ MonoBehaviour:
   fadeInAndOutDuration: 0.5
   waitBeforeStartingDuration: 0
   waitBeforeCompletionDuration: 0
+  fadeLoopSpeed: 2
+  alphaFadeRange:
+    min: 0
+    max: 0
   slideDuration: 1
   panelFinalPosition: {x: 0, y: 0}
   scalingSpeed: 2.5
@@ -14807,6 +14867,10 @@ MonoBehaviour:
   fadeInAndOutDuration: 0.5
   waitBeforeStartingDuration: 0
   waitBeforeCompletionDuration: 0
+  fadeLoopSpeed: 2
+  alphaFadeRange:
+    min: 0
+    max: 0
   slideDuration: 1
   panelFinalPosition: {x: 0, y: 0}
   scalingSpeed: 5
@@ -17692,6 +17756,10 @@ MonoBehaviour:
   fadeInAndOutDuration: 0.5
   waitBeforeStartingDuration: 1
   waitBeforeCompletionDuration: 0
+  fadeLoopSpeed: 2
+  alphaFadeRange:
+    min: 0
+    max: 0
   slideDuration: 1
   panelFinalPosition: {x: 0, y: 0}
   scalingSpeed: 5
@@ -17819,6 +17887,10 @@ MonoBehaviour:
   fadeInAndOutDuration: 0.5
   waitBeforeStartingDuration: 0.3
   waitBeforeCompletionDuration: 0
+  fadeLoopSpeed: 2
+  alphaFadeRange:
+    min: 0
+    max: 0
   slideDuration: 1
   panelFinalPosition: {x: 0, y: 0}
   scalingSpeed: 5
@@ -18300,7 +18372,8 @@ Transform:
   m_LocalPosition: {x: 0, y: -2, z: 36.4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 2058598814}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &800919218
@@ -18342,7 +18415,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExorciseManager
   ShowTopMostFoldoutHeaderGroup: 1
-  exorciseEffect: {fileID: 6763948177427277923, guid: 1561485926bf050498f07c3bfbb98fab, type: 3}
+  exorciseEffect: {fileID: 2058598815}
   exorcisingEffectSystem: {fileID: 948812386}
 --- !u!65 &800919220
 BoxCollider:
@@ -34302,6 +34375,10 @@ MonoBehaviour:
   fadeInAndOutDuration: 0.5
   waitBeforeStartingDuration: 0
   waitBeforeCompletionDuration: 0
+  fadeLoopSpeed: 2
+  alphaFadeRange:
+    min: 0
+    max: 0
   slideDuration: 1
   panelFinalPosition: {x: 0, y: 0}
   scalingSpeed: 5
@@ -39034,6 +39111,10 @@ MonoBehaviour:
   fadeInAndOutDuration: 0.5
   waitBeforeStartingDuration: 1
   waitBeforeCompletionDuration: 0
+  fadeLoopSpeed: 2
+  alphaFadeRange:
+    min: 0
+    max: 0
   slideDuration: 1
   panelFinalPosition: {x: 0, y: 0}
   scalingSpeed: 5
@@ -39271,6 +39352,10 @@ MonoBehaviour:
   fadeInAndOutDuration: 0.5
   waitBeforeStartingDuration: 0.3
   waitBeforeCompletionDuration: 0
+  fadeLoopSpeed: 2
+  alphaFadeRange:
+    min: 0
+    max: 0
   slideDuration: 1
   panelFinalPosition: {x: 0, y: 0}
   scalingSpeed: 5
@@ -39861,6 +39946,10 @@ MonoBehaviour:
   fadeInAndOutDuration: 0.5
   waitBeforeStartingDuration: 0
   waitBeforeCompletionDuration: 0
+  fadeLoopSpeed: 2
+  alphaFadeRange:
+    min: 0
+    max: 0
   slideDuration: 1
   panelFinalPosition: {x: 0, y: 0}
   scalingSpeed: 5
@@ -44413,6 +44502,10 @@ MonoBehaviour:
   fadeInAndOutDuration: 0.5
   waitBeforeStartingDuration: 0.25
   waitBeforeCompletionDuration: 0
+  fadeLoopSpeed: 2
+  alphaFadeRange:
+    min: 0
+    max: 0
   slideDuration: 1
   panelFinalPosition: {x: 0, y: 0}
   scalingSpeed: 5
@@ -46849,6 +46942,73 @@ MonoBehaviour:
   audioID: 1
   button: {fileID: 2053314678}
   toggle: {fileID: 0}
+--- !u!1001 &2058598813
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 800919217}
+    m_Modifications:
+    - target: {fileID: 1816075434845954145, guid: 1561485926bf050498f07c3bfbb98fab, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1816075434845954145, guid: 1561485926bf050498f07c3bfbb98fab, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1816075434845954145, guid: 1561485926bf050498f07c3bfbb98fab, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1816075434845954145, guid: 1561485926bf050498f07c3bfbb98fab, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1816075434845954145, guid: 1561485926bf050498f07c3bfbb98fab, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1816075434845954145, guid: 1561485926bf050498f07c3bfbb98fab, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1816075434845954145, guid: 1561485926bf050498f07c3bfbb98fab, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1816075434845954145, guid: 1561485926bf050498f07c3bfbb98fab, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1816075434845954145, guid: 1561485926bf050498f07c3bfbb98fab, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1816075434845954145, guid: 1561485926bf050498f07c3bfbb98fab, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6763948177427277923, guid: 1561485926bf050498f07c3bfbb98fab, type: 3}
+      propertyPath: m_Name
+      value: ExorciseEffect
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1561485926bf050498f07c3bfbb98fab, type: 3}
+--- !u!4 &2058598814 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1816075434845954145, guid: 1561485926bf050498f07c3bfbb98fab, type: 3}
+  m_PrefabInstance: {fileID: 2058598813}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2058598815 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6763948177427277923, guid: 1561485926bf050498f07c3bfbb98fab, type: 3}
+  m_PrefabInstance: {fileID: 2058598813}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2060510015
 GameObject:
   m_ObjectHideFlags: 0

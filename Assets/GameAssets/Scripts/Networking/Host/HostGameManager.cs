@@ -35,7 +35,7 @@ public class HostGameManager : IDisposable
         int maxConnections = 0;
 
         if(lobbySettings!=null) maxConnections = lobbySettings.NumberOfPlayers;
-        else maxConnections = 8;
+        else maxConnections = 4;
         
         try
         {

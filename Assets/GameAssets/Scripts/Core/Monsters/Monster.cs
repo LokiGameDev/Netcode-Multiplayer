@@ -210,6 +210,7 @@ public class Monster : NetworkBehaviour, IExorciseable
     {
         isDead = true;
         monsterAnim.SetTrigger("Exorcise");
+        GetComponent<Collider>().enabled = false;
         StartCoroutine(DespawnMonster());
     }
 

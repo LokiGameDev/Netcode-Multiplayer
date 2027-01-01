@@ -20,10 +20,18 @@ public class LatencyDisplay : MonoBehaviour
     private void Start()
     {
         transport = NetworkManager.Singleton.GetComponent<UnityTransport>();
+
+        if(NetworkManager.Singleton.IsHost)
+        {
+            latencyText.text = "";
+            wifiSprite.gameObject.SetActive(false);
+        }
     }
 
     private void Update()
     {
+        if(NetworkManager.Singleton.IsHost) return;
+
         if (NetworkManager.Singleton == null || !NetworkManager.Singleton.IsConnectedClient)
         {
             latencyText.text = "-- ms";

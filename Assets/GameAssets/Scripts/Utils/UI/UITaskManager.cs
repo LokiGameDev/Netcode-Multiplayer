@@ -50,6 +50,18 @@ public class UITaskManager : NetworkBehaviour
         }
     }
 
+    public void SetTheCurrentTaskAutomatically()
+    {
+        foreach(var kvp in currentTaskItems)
+        {
+            if(!kvp.Value.isCompleted)
+            {
+                kvp.Value.SetCurrentTask(true);
+                break;
+            }
+        }
+    }
+
     /// <summary>Completes the selected task and requests server confirmation.</summary>
     /// <param name="taskID">Task identifier to complete.</param>
     public void CompleteTask(int taskID)
@@ -64,6 +76,8 @@ public class UITaskManager : NetworkBehaviour
             currentPlayerTasks[taskID] = completedTask;
             CompleteTaskRpc(taskID, NetworkManager.Singleton.LocalClientId);
             taskMarker.SetCurrentTarget(null);
+
+            SetTheCurrentTaskAutomatically();
         }
     }
 

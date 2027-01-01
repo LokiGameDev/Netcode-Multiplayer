@@ -1,12 +1,11 @@
-using Unity.Netcode;
 using UnityEngine;
 
-public class ExorciseEffectController : NetworkBehaviour
+public class ExorciseEffectController : MonoBehaviour
 {
-    [SerializeField] private new ParticleSystem particleSystem;
+    [SerializeField] private ParticleSystem effect;
 
     public void PlayEffect()
     {
-        particleSystem.Play();
+        effect.Play();
     }
 }

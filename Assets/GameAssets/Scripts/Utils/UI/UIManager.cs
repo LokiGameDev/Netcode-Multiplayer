@@ -138,6 +138,7 @@ public class UIManager : MonoBehaviour
                 break;
             case GameState.Playing:
                 SetPanel(playingPanel);
+                uITaskManager.SetTheCurrentTaskAutomatically();
                 gameEndPanelCreator.LoadSkins();
                 break;
             case GameState.GameWon:

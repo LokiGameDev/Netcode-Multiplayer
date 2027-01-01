@@ -51,6 +51,8 @@ public class LobbySettingsManual : MonoBehaviour
     /// <returns>Lobby settings, or null when validation fails.</returns>
     public LobbySettings GetLobbySettingsToHost()
     {
+        ChangeInLobbySettings();
+        
         if(ValidateLobbySettings())
             return lobbySettingsToCreate;
         return null;
@@ -89,6 +91,7 @@ public class LobbySettingsManual : MonoBehaviour
     public void OnPlayerCountChanged()
     {
         lobbyCurrentNumberText.text = $"{(int)numberOfPlayersSlider.value}";
+        lobbySettingsToCreate.NumberOfPlayers = (int)numberOfPlayersSlider.value;
     }
 
     /// <summary>Validates the lobby name after text changes.</summary>
@@ -105,7 +108,7 @@ public class LobbySettings
     /// <summary>Name displayed for the lobby.</summary>
     public string LobbyName = "Default";
     /// <summary>Maximum number of players allowed.</summary>
-    public int NumberOfPlayers = 6;
+    public int NumberOfPlayers = 3;
     /// <summary>Whether the lobby is visible to other players.</summary>
     public bool PublicLobby = true;
 }

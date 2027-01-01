@@ -71,7 +71,7 @@ public class PlayerMovement : NetworkBehaviour
         inputReader.PlayerMovementEvent += HandleMovementInput;
         inputReader.PlayerJumpEvent += HandleJumpInput;
 
-        playerEffectsManager.SetTrailEffectsState(IsGrounded());
+        TrailEffectStateRpc(IsGrounded());
     }
 
     /// <summary>Unsubscribes the local player from movement and jump input.</summary>
@@ -276,7 +276,13 @@ public class PlayerMovement : NetworkBehaviour
 
         cameraPivot.position = player.position;
 
-        playerEffectsManager.SetTrailEffectsState(IsGrounded());
+        TrailEffectStateRpc(IsGrounded());
+    }
+
+    [Rpc(SendTo.Everyone)]
+    private void TrailEffectStateRpc(bool state)
+    {
+        playerEffectsManager.SetTrailEffectsState(state);
     }
 
     /// <summary>Requests and applies a jump for the local player.</summary>

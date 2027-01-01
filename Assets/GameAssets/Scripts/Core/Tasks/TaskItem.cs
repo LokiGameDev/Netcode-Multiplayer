@@ -23,15 +23,7 @@ public class TaskItem : MonoBehaviour
     private UITaskManager uITaskManager;
     private string TaskName = "";
     private int taskId = 0;
-    private bool isCompleted = false;
-
-    /// <summary>Resets the item to its initial unselected state.</summary>
-    private void Start()
-    {
-        isCurrentTask = false;
-        currentTaskBorder.SetActive(isCurrentTask);
-        locationIconImage.color = Color.black;
-    }
+    public bool isCompleted { get; private set; }= false;
 
     /// <summary>Initializes the task text, ID, and owning UI manager.</summary>
     /// <param name="name">Player-facing task name.</param>
@@ -101,6 +93,7 @@ public class TaskItem : MonoBehaviour
         if(state) uITaskManager.CurrentTask(taskId);
         isCurrentTask = state;
         currentTaskBorder.SetActive(state);
+
         locationIconImage.color = state ? Color.white : Color.black;
     }
 

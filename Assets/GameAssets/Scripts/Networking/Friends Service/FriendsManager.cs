@@ -130,8 +130,6 @@ public class FriendsManager : MonoBehaviour
             {
                 if(friendsList.Contains(frnd)) continue;
 
-                Debug.Log("[FRIENDS MANAGER] Adding " + frnd.Member.Profile.Name + " to the friends list.");
-
                 friendsList.Add(frnd);
                 var friend = Instantiate(friendItemPrefab, friendsListParent);
                 friend.Initialize(this, frnd);
@@ -153,8 +151,6 @@ public class FriendsManager : MonoBehaviour
         {
             var requests = FriendsService.Instance.IncomingFriendRequests;
 
-            Debug.Log($"[FRIENDS MANAGER] Incoming requests: {requests.Count}");
-
             noFriendsRequestObject.SetActive(requests.Count==0);
 
             foreach (var request in requests)
@@ -166,12 +162,6 @@ public class FriendsManager : MonoBehaviour
                 friendRequest.Initialize(this, request);
 
                 friendRequestItems[request.Member.Id] = friendRequest;
-
-                Debug.Log(
-                    $"Role: {request.Member.Role}, " +
-                    $"ID: {request.Member.Id}, " +
-                    $"Name: {request.Member.Profile.Name}"
-                );
             }
         }
         catch(Exception e)
@@ -186,7 +176,7 @@ public class FriendsManager : MonoBehaviour
     {
         foreach(var frnd in CurrentlyNotFriends)
         {
-            Debug.Log($"Trying to remove {frnd} from friends list");
+            Debug.Log($"[FRIENDS MANAGER] Trying to remove {frnd} from friends list");
 
             var obj = friendItems[frnd];
             friendItems.Remove(frnd);
@@ -204,7 +194,7 @@ public class FriendsManager : MonoBehaviour
 
         if (HasRelationship(name))
         {
-            Debug.Log("A relationship already exists with this player.");
+            Debug.Log("[FRIENDS MANAGER] A relationship already exists with this player.");
             return;
         }
         else
@@ -220,12 +210,10 @@ public class FriendsManager : MonoBehaviour
         {
             name = name.Trim();
 
-            Debug.Log($"Trying to add friend: [{name}]");
+            Debug.Log($"[FRIENDS MANAGER] Trying to add friend: [{name}]");
 
             Relationship relationship =
                 await FriendsService.Instance.AddFriendByNameAsync(name);
-
-            Debug.Log($"Friend request created: {relationship}");
 
             displayMessage.ShowText("Request sent successfully!");
 
@@ -316,14 +304,11 @@ public class FriendsManager : MonoBehaviour
 
             if (friendRequestItems.TryGetValue(request.Member.Id, out FriendRequestItem friendRequestItem))
             {
-                Debug.Log("Trying to delete request item");
                 friendRequestItems.Remove(request.Member.Id);
                 friendRequestItem.DestroyItself();
             }
 
             displayMessage.ShowText("Friend request Accepted");
-
-            Debug.Log($"Relationship is now: {relationship.Type}");
 
             RefreshLists();
         }
@@ -376,11 +361,9 @@ public class FriendsManager : MonoBehaviour
     /// <summary>Displays an invitation received from a friend.</summary>
     public void OnMessageReceived(IMessageReceivedEvent @event)
     {
-        Debug.Log($"Message Received from {@event.UserId}");
         if (friendItems.ContainsKey(@event.UserId))
         {
             currentInvitedLobbyData = @event.GetAs<LobbyData>();
-            Debug.Log($"Message Received. Lobby code: {currentInvitedLobbyData.lobbyCode}");
             invitationItem.ShowInvitation(currentInvitedLobbyData.lobbyOwnerName, currentInvitedLobbyData.lobbyName);
         }
     }
@@ -390,7 +373,6 @@ public class FriendsManager : MonoBehaviour
     {
         if(OwnerName == currentInvitedLobbyData.lobbyOwnerName)
         {
-            Debug.Log($"Accepted invitation to join {currentInvitedLobbyData.lobbyCode}");
             mainMenuManager.StartClient(currentInvitedLobbyData.lobbyCode);
             StartTheLoadingPanel();
         }
@@ -434,8 +416,6 @@ public class FriendsManager : MonoBehaviour
         {
             await FriendsService.Instance.DeleteFriendAsync(currentFriendOnDeleteRequest.Member.Id);
 
-            Debug.Log($"Deleted {currentFriendOnDeleteRequest.Member.Id}");
-
             displayMessage.ShowText($"{currentFriendOnDeleteRequest.Member.Profile.Name} removed successfully");
 
             friendsList.Remove(currentFriendOnDeleteRequest);
@@ -470,8 +450,6 @@ public class FriendsManager : MonoBehaviour
             try
             {
                 await FriendsService.Instance.DeleteFriendAsync(friend.Member.Id);
-
-                Debug.Log($"Deleted {friend.Member.Id}");
             }
             catch (Exception e)
             {
